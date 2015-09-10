@@ -34,6 +34,13 @@ PRODUCT_BOOT_JARS += com.qti.dpmframework
 PRODUCT_BOOT_JARS += dpmapi
 endif
 
+ifneq ($(strip $(QCPATH)),)
+PRODUCT_BOOT_JARS += iviaidl
+PRODUCT_BOOT_JARS += vehiclefwk
+PRODUCT_BOOT_JARS += ivifwk
+PRODUCT_BOOT_JARS += distraction-service
+endif
+
 ifeq ($(strip $(BOARD_HAVE_QCOM_FM)),true)
 PRODUCT_BOOT_JARS += qcom.fmradio
 endif #BOARD_HAVE_QCOM_FM
