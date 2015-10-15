@@ -10,13 +10,17 @@ TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_ABI2 :=
-TARGET_CPU_VARIANT := generic
+TARGET_CPU_VARIANT := kryo
 
 TARGET_2ND_ARCH := arm
 TARGET_2ND_ARCH_VARIANT := armv7-a-neon
 TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
+ifneq ($(TARGET_USES_AOSP), true)
+TARGET_2ND_CPU_VARIANT := cortex-a53
+else
 TARGET_2ND_CPU_VARIANT := cortex-a9
+endif
 
 TARGET_NO_BOOTLOADER := false
 TARGET_NO_KERNEL := false
@@ -30,8 +34,6 @@ MAX_VIRTUAL_DISPLAY_DIMENSION := 4096
 BOARD_USES_GENERIC_AUDIO := true
 USE_CAMERA_STUB := true
 -include $(QCPATH)/common/msm8996/BoardConfigVendor.mk
-
-MINIMAL_FONT_FOOTPRINT := true
 
 # Some framework code requires this to enable BT
 BOARD_HAVE_BLUETOOTH := true
@@ -123,9 +125,12 @@ PROTOBUF_SUPPORTED := false
 #Add NON-HLOS files for ota upgrade
 ADD_RADIO_FILES := true
 TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm
+TARGET_RECOVERY_UI_LIB := librecovery_ui_msm
 
 TARGET_CRYPTFS_HW_PATH := device/qcom/common/cryptfs_hw
 
 #Add support for firmare upgrade on 8996
 HAVE_SYNAPTICS_DSX_FW_UPGRADE := true
 
+# Enable MDTP (Mobile Device Theft Protection)
+TARGET_USE_MDTP := true

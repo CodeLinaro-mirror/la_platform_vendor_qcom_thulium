@@ -75,6 +75,7 @@ on post-fs-data
     mkdir /data/usf 0700 system system
     mkdir /data/misc/tloc/ 0700 system drmrpc
     mkdir /data/misc/qvop 0660 system system
+    mkdir /data/misc/audio_pp 0771 media audio
 
 on property:init.svc.bootanim=running
     write /sys/class/leds/wled/brightness 4095
@@ -109,7 +110,7 @@ service fingerprintd /system/bin/fingerprintd
 service qfp-daemon /system/bin/qfp-daemon
     class late_start
     user system
-    group system drmrpc
+    group system drmrpc diag
 
 service qvop-daemon /system/bin/qvop-daemon
     class late_start
@@ -167,11 +168,16 @@ service perfd /system/vendor/bin/perfd
    user root
    disabled
 
-#service seempd /system/bin/seempd
-#   class late_start
-#   user system
-#   group system
-#   socket seempdw dgram 0666 system system
+service seempd /system/bin/seempd
+   class late_start
+   user system
+   group system
+   socket seempdw dgram 0666 system system
+
+service secotad /system/bin/secotad
+   class late_start
+   user system
+   group system
 
 #service mpdecision /system/bin/mpdecision --avg_comp
 #   user root
@@ -182,7 +188,7 @@ service perfd /system/vendor/bin/perfd
 #   group system
 #   disabled
 #
-service thermal-engine /system/bin/thermal-engine
+service thermal-engine /system/vendor/bin/thermal-engine
    class main
    user root
    socket thermal-send-client stream 0666 system system
@@ -255,10 +261,9 @@ service usf_hovering /system/bin/usf_hovering
     oneshot
 
 service usf_proximity /system/bin/usf_proximity
+    class late_start
     user system
     group system inet audio
-    disabled
-    oneshot
 
 service usf_pairing /system/bin/usf_pairing
     user system
@@ -356,7 +361,7 @@ service ppd /system/bin/mm-pp-dpps
 service tlocd /system/bin/tloc_daemon
     class late_start
     user system
-    group drmrpc
+    group drmrpc gps net_raw
 
 on property:init.svc.surfaceflinger=stopped
     stop ppd
@@ -374,3 +379,8 @@ service hvdcp_opti /system/bin/hvdcp_opti
     class main
     user root
     group root
+
+service mdtp_service /system/vendor/bin/mdtp_service
+   class late_start
+   user system
+   group system
