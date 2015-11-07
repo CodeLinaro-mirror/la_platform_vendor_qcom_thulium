@@ -79,6 +79,9 @@ on post-fs-data
 
 on property:init.svc.bootanim=running
     write /sys/class/leds/wled/brightness 4095
+    #enable mediaserver and override early-audio config
+    enable media
+    start media
 
 on boot
     start rmt_storage
