@@ -134,3 +134,8 @@ HAVE_SYNAPTICS_DSX_FW_UPGRADE := true
 
 # Enable MDTP (Mobile Device Theft Protection)
 TARGET_USE_MDTP := true
+
+# Add selinux folders
+BOARD_SEPOLICY_DIRS := \
+    device/qcom/msm8996/sepolicy
+
