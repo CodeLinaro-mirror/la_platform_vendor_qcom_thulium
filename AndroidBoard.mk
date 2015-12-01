@@ -20,9 +20,9 @@ endif
 #----------------------------------------------------------------------
 ifeq ($(KERNEL_DEFCONFIG),)
     ifeq ($(TARGET_BUILD_VARIANT),user)
-      KERNEL_DEFCONFIG := msm-perf_defconfig
+      KERNEL_DEFCONFIG := msm-auto-perf_defconfig
     else
-      KERNEL_DEFCONFIG := msm_defconfig
+      KERNEL_DEFCONFIG := msm-auto_defconfig
     endif
 endif
 
