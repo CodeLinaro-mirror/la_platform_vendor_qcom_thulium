@@ -79,6 +79,12 @@ ro.opengles.version=196609
 # system property for maximum number of HFP client connections
 bt.max.hfpclient.connections=1
 
+# System prop to enable a2dp sink by default
+persist.service.bt.a2dp.sink=true
+
+# System prop to enable HFP client by default
+persist.service.bt.hfp.client=true
+
 # System property for cabl
 ro.qualcomm.cabl=2
 
