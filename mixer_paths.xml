@@ -1528,6 +1528,14 @@
         <path name="speaker-ext-1-liquid"/>
     </path>
 
+    <path name="speaker-agave">
+        <!--ctl name="QUAT_TDM_RX_0 Channels" value="Six" /-->
+    </path>
+
+    <path name="speaker-mmxf">
+        <!--ctl name="QUAT_TDM_RX_0 Channels" value="Eight" /-->
+    </path>
+
    <path name="sidetone-iir">
         <ctl name="IIR1 Enable Band1" value="1" />
         <ctl name="IIR1 Enable Band2" value="1" />
@@ -1635,6 +1643,14 @@
     <path name="handset-mic-sbc">
         <path name="adc5" />
         <ctl name="ADC5 Volume" value="20" />
+    </path>
+
+    <path name="handset-mic-agave">
+        <!--ctl name="QUAT_TDM_TX_0 Channels" value="Four" /-->
+    </path>
+
+    <path name="handset-mic-mmxf">
+        <!--ctl name="QUAT_TDM_TX_0 Channels" value="Three" /-->
     </path>
 
     <path name="anc-handset">
