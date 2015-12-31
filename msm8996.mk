@@ -32,6 +32,7 @@ ifneq ($(strip $(QCPATH)),)
 PRODUCT_BOOT_JARS += WfdCommon
 PRODUCT_BOOT_JARS += com.qti.dpmframework
 PRODUCT_BOOT_JARS += dpmapi
+PRODUCT_BOOT_JARS += com.qti.location.sdk
 endif
 
 ifneq ($(strip $(QCPATH)),)
@@ -110,6 +111,8 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.barometer.xml:system/etc/permissions/android.hardware.sensor.barometer.xml \
     frameworks/native/data/etc/android.hardware.sensor.stepcounter.xml:system/etc/permissions/android.hardware.sensor.stepcounter.xml \
     frameworks/native/data/etc/android.hardware.sensor.stepdetector.xml:system/etc/permissions/android.hardware.sensor.stepdetector.xml \
+    frameworks/native/data/etc/android.hardware.sensor.ambient_temperature.xml:system/etc/permissions/android.hardware.sensor.ambient_temperature.xml \
+    frameworks/native/data/etc/android.hardware.sensor.relative_humidity.xml:system/etc/permissions/android.hardware.sensor.relative_humidity.xml \
     frameworks/native/data/etc/android.hardware.sensor.hifi_sensors.xml:system/etc/permissions/android.hardware.sensor.hifi_sensors.xml
 
 PRODUCT_SUPPORTS_VERITY := true
@@ -123,25 +126,29 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     device/qcom/msm8996/msm_irqbalance.conf:system/vendor/etc/msm_irqbalance.conf
 
-ifeq ($(TARGET_USES_NQ_NFC),true)
+ifeq ($(strip $(TARGET_USES_NQ_NFC)),true)
 PRODUCT_PACKAGES += \
-    nfc.msm8996 \
-    NfcNci \
-    libnfc-nci \
-    libnfc_nci_jni \
+    NQNfcNci \
+    libnqnfc-nci \
+    libnqnfc_nci_jni \
     nfc_nci.nqx.default \
+    libp61-jcop-kit \
+    com.nxp.nfc.nq \
+    com.nxp.nfc.nq.xml \
+    libpn547_fw.so \
+    libpn548ad_fw.so \
+    libnfc-brcm.conf \
+    libnfc-nxp.conf \
+    nqnfcee_access.xml \
+    nqnfcse_access.xml \
     Tag \
     com.android.nfc_extras \
     libQPayJNI \
-    libSPIDriverInterface \
-    com.android.qcom.qpay \
-    com.android.qcom.qpay.xml \
+    com.android.qti.qpay \
+    com.android.qti.qpay.xml \
     SmartcardService \
     org.simalliance.openmobileapi \
-    org.simalliance.openmobileapi.xml \
-    com.vzw.nfc \
-    com.vzw.nfc.xml \
-    libassd
+    org.simalliance.openmobileapi.xml
 
 PRODUCT_COPY_FILES += \
     packages/apps/Nfc/migrate_nfc.txt:system/etc/updatecmds/migrate_nfc.txt \
@@ -152,7 +159,6 @@ PRODUCT_COPY_FILES += \
 
 # SmartcardService, SIM1,SIM2,eSE1 not including eSE2,SD1 as default
 ADDITIONAL_BUILD_PROPERTIES += persist.nfc.smartcard.config=SIM1,SIM2,eSE1
-
 endif # TARGET_USES_NQ_NFC
 
 # Reduce client buffer size for fast audio output tracks

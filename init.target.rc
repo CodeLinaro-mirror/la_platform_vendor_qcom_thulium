@@ -109,7 +109,7 @@ service fingerprintd /system/bin/fingerprintd
 service qfp-daemon /system/bin/qfp-daemon
     class late_start
     user system
-    group system drmrpc diag
+    group system drmrpc diag input
 
 service qvop-daemon /system/bin/qvop-daemon
     class late_start
@@ -135,6 +135,14 @@ on property:init.svc.per_mgr=running
 on property:sys.shutdown.requested=*
     stop per_proxy
 
+service mdm_launcher /system/bin/sh init.mdm.sh
+     class core
+     oneshot
+
+service mdm_helper /system/bin/mdm_helper
+     class core
+     group root system
+     disabled
 ## Allow usb charging to be disabled peristently
 #on property:persist.usb.chgdisabled=1
 #    write /sys/class/power_supply/battery/charging_enabled 0
@@ -383,3 +391,11 @@ service mdtp_service /system/vendor/bin/mdtp_service
    class late_start
    user system
    group system
+
+on charger
+    write /sys/devices/system/cpu/cpu2/online 0
+    write /sys/devices/system/cpu/cpu3/online 0
+    write /sys/module/lpm_levels/parameters/sleep_disabled 0
+    wait /dev/block/bootdevice
+    mount_all charger.fstab.qcom
+    start hvdcp_opti
