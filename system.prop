@@ -35,7 +35,7 @@ qcom.hw.aac.encoder=true
 persist.cne.feature=1
 
 #system prop for enabling/disabling Android XLAT
-persist.net.doxlat=false
+persist.net.doxlat=true
 
 #system props for the MM modules
 media.stagefright.enable-player=true
@@ -46,7 +46,8 @@ media.stagefright.enable-fma2dp=true
 media.stagefright.enable-scan=true
 mmp.enable.3g2=true
 media.aac_51_output_enabled=true
-mm.enable.smoothstreaming=true
+mm.enable.sec.smoothstreaming=true
+av.debug.disable.pers.cache=true
 #185971 is decimal sum of supported parsers in AAL
 #37491 is decimal sum of supported codecs in AAL
 #codecs:(PARSER_)AAC AC3 AMR_NB AMR_WB ASF AVI DTS FLV 3GP 3G2 MKV MP2PS MP2TS MP3 OGG QCP WAV FLAC AIFF APE
@@ -111,7 +112,6 @@ ro.bluetooth.emb_wp_mode=true
 #snapdragon value add features
 #
 ro.qc.sdk.audio.ssr=false
-persist.audio.ssr.3mic=false
 
 ##fluencetype can be "fluence" or "fluencepro" or "none"
 ro.qc.sdk.audio.fluencetype=none
@@ -228,3 +228,6 @@ sdm.debug.disable_rotator_split=1
 
 #Increase cached app limit
 ro.sys.fw.bg_apps_limit=60
+
+#Camera fullscreen doesn't show navigation bar
+Camera.no_navigation_bar=true
