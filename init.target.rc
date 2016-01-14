@@ -79,20 +79,20 @@ on post-fs-data
 
 on property:init.svc.bootanim=running
     write /sys/class/leds/wled/brightness 4095
-    #enable mediaserver and override early-audio config
-    enable media
-    start media
 
 on boot
     start rmt_storage
     start rfs_access
-# access permission for secure touch
+    # access permission for secure touch
     chmod 0660 /sys/devices/soc/75ba000.i2c/i2c-12/12-004a/secure_touch_enable
     chmod 0440 /sys/devices/soc/75ba000.i2c/i2c-12/12-004a/secure_touch
     chown system drmrpc /sys/devices/soc/75ba000.i2c/i2c-12/12-004a/secure_touch_enable
     chown system drmrpc /sys/devices/soc/75ba000.i2c/i2c-12/12-004a/secure_touch
     write /proc/sys/kernel/sched_boost 1
     write /sys/devices/soc/75ba000.i2c/i2c-12/12-0020/input/input0/update_fw 1
+    # Override early-audio config and enable MediaServer, then run it as early as possible.
+    enable media
+    start media
 
 #start camera server as daemon
 service qcamerasvr /system/bin/mm-qcamera-daemon
