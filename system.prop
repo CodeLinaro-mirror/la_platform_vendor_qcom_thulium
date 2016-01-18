@@ -32,10 +32,10 @@ qcom.hw.aac.encoder=true
 #
 # system props for the cne module
 #
-persist.cne.feature=1
+persist.cne.feature=3
 
 #system prop for enabling/disabling Android XLAT
-persist.net.doxlat=true
+persist.net.doxlat=false
 
 #system props for the MM modules
 media.stagefright.enable-player=true
