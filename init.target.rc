@@ -36,6 +36,9 @@ on early-init
 on post-fs
     export LD_PRELOAD libNimsWrap.so
 
+on load_earlyaudio
+    start media_earlyaudio
+
 on fs
     wait /dev/block/bootdevice
     mount_all fstab.qcom
@@ -82,6 +85,15 @@ on post-fs-data
 on property:init.svc.bootanim=running
     write /sys/class/leds/wled/brightness 4095
 
+# Override early-audio config and enable MediaServer, then run it as early as possible.
+on property:init.svc.audiod=running
+    enable media
+    start media
+
+#earlyaudio trigger
+on property:sys.mediaserver.ready=1
+   trigger load_earlyaudio
+
 on boot
     start rmt_storage
     start rfs_access
@@ -92,9 +104,6 @@ on boot
     chown system drmrpc /sys/devices/soc/75ba000.i2c/i2c-12/12-004a/secure_touch
     write /proc/sys/kernel/sched_boost 1
     write /sys/devices/soc/75ba000.i2c/i2c-12/12-0020/input/input0/update_fw 1
-    # Override early-audio config and enable MediaServer, then run it as early as possible.
-    enable media
-    start media
 
 #start camera server as daemon
 service qcamerasvr /system/bin/mm-qcamera-daemon
@@ -207,6 +216,14 @@ service thermal-engine /system/vendor/bin/thermal-engine
    socket thermal-send-client stream 0666 system system
    socket thermal-recv-client stream 0660 system system
    socket thermal-recv-passive-client stream 0666 system system
+
+service media_earlyaudio /system/bin/earlyaudio
+   class main
+   critical
+   disabled
+   oneshot
+   user system
+   group system media_rw sdcard_rw mount
 
 #service security-check1 /sbin/security_boot_check system
 #    class core
