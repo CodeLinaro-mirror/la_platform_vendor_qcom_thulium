@@ -1173,9 +1173,15 @@
         <ctl name="QUAT_TDM_RX_2 Port Mixer AUX_PCM_UL_TX" value="1" />
         <ctl name="AUX_PCM_RX Audio Mixer MultiMedia6" value="1" />
         <ctl name="MultiMedia6 Mixer QUAT_TDM_TX_0" value="1" />
-        <!-- ctl name="QUAT_TDM_RX_2_DL_HL Switch" value="1" /-->
-        <!-- ctl name="AUDIO_REF_EC_UL1 MUX" value="QUAT_TDM_RX_2" /-->
-   </path>
+    </path>
+
+    <path name="icc-call">
+        <ctl name="TDM SampleRate" value="16000" />
+        <ctl name="TERT_TDM_RX_0 Channels" value="Two" />
+        <ctl name="TERT_TDM_RX_0 Audio Mixer MultiMedia6" value="1" />
+        <ctl name="QUAT_TDM_TX_0 Channels" value="Two" />
+        <ctl name="MultiMedia6 Mixer QUAT_TDM_TX_0" value="1" />
+    </path>
 
    <path name="hfp-sco-wb">
         <ctl name="AUX PCM SampleRate" value="16000" />
