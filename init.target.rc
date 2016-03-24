@@ -401,11 +401,6 @@ service energy-awareness /system/bin/energy-awareness
     group system
     oneshot
 
-service hvdcp_opti /system/bin/hvdcp_opti
-    class main
-    user root
-    group root
-
 service mdtp_service /system/vendor/bin/mdtp_service
    class late_start
    user system
@@ -417,4 +412,3 @@ on charger
     write /sys/module/lpm_levels/parameters/sleep_disabled 0
     wait /dev/block/bootdevice
     mount_all charger.fstab.qcom
-    start hvdcp_opti
