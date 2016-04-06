@@ -19,6 +19,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 $(call inherit-product, device/qcom/common/common64.mk)
 
+#msm8996 platform WLAN Chipset
+WLAN_CHIPSET := qca_cld
+
 PRODUCT_NAME := msm8996
 PRODUCT_DEVICE := msm8996
 PRODUCT_BRAND := Android
@@ -89,6 +92,10 @@ PRODUCT_PACKAGES += \
 # Listen configuration file
 PRODUCT_COPY_FILES += \
     device/qcom/msm8996/listen_platform_info.xml:system/etc/listen_platform_info.xml
+
+ifneq ($(WLAN_CHIPSET),)
+PRODUCT_PACKAGES += $(WLAN_CHIPSET)_wlan.ko
+endif
 
 #ANT+ stack
 PRODUCT_PACKAGES += \
