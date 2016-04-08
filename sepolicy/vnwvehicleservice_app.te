@@ -32,4 +32,4 @@ allow vnwvehicleservice_app { app_api_service system_api_service }:service_manag
 allow vnwvehicleservice_app vnwvehicleservice_app_data_file:dir create_dir_perms;
 allow vnwvehicleservice_app vnwvehicleservice_app_data_file:{ file lnk_file } create_file_perms;
 allow vnwvehicleservice_app vnw_file:file { read open getattr };
-allow vnwvehicleservice_app self:socket create_socket_perms;
+allow vnwvehicleservice_app self:can_socket create_socket_perms;
