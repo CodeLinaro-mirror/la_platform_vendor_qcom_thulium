@@ -5,6 +5,7 @@ TARGET_USES_NQ_NFC := false
 
 # copy customized media_profiles and media_codecs xmls for msm8996
 ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
+TARGET_ENABLE_QC_TVINPUT_HAL_EXTENSIONS := true
 PRODUCT_COPY_FILES += device/qcom/msm8996/media_profiles.xml:system/etc/media_profiles.xml \
                       device/qcom/msm8996/media_codecs.xml:system/etc/media_codecs.xml \
                       device/qcom/msm8996/media_codecs_performance.xml:system/etc/media_codecs_performance.xml
@@ -170,5 +171,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 PRODUCT_PROPERTY_OVERRIDES += \
     camera.disable_zsl_mode=1
+
+# TV Input Framework (TIF)
+PRODUCT_PACKAGES += \
+    TvProvider \
+    tv_input.default
 
 PRODUCT_AAPT_CONFIG += xlarge large
