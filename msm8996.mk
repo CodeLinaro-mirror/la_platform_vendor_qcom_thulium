@@ -61,7 +61,7 @@ PRODUCT_COPY_FILES += \
 endif
 
 PRODUCT_COPY_FILES += \
-    device/qcom/msm8996/audio_output_policy.conf:system/vendor/etc/audio_output_policy.conf \
+    device/qcom/msm8996/audio_io_policy.conf:system/vendor/etc/audio_io_policy.conf \
     device/qcom/msm8996/audio_effects.conf:system/vendor/etc/audio_effects.conf \
     device/qcom/msm8996/mixer_paths.xml:system/etc/mixer_paths.xml \
     device/qcom/msm8996/mixer_paths_cdp.xml:system/etc/mixer_paths_cdp.xml \
