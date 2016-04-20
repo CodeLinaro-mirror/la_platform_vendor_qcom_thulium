@@ -20,8 +20,10 @@ endif
 #----------------------------------------------------------------------
 ifeq ($(KERNEL_DEFCONFIG),)
     ifeq ($(TARGET_BUILD_VARIANT),user)
+      $(warning Hello! using user variant)
       KERNEL_DEFCONFIG := msm-auto-perf_defconfig
     else
+      $(warning Hello! using user-debug variant)
       KERNEL_DEFCONFIG := msm-auto_defconfig
     endif
 endif
