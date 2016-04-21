@@ -179,5 +179,5 @@ PRODUCT_PACKAGES += \
 
 # neutrino
 PRODUCT_PACKAGES += \
-    DWC_ETH_QOS
+    DWC_ETH_QOS.ko
 PRODUCT_AAPT_CONFIG += xlarge large
