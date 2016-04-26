@@ -109,10 +109,10 @@ on boot
     insmod /system/lib/modules/DWC_ETH_QOS.ko
 
 #start camera server as daemon
-#service qcamerasvr /system/bin/mm-qcamera-daemon
-#    class late_start
-#    user camera
-#    group camera system inet input graphics
+service qcamerasvr /system/bin/mm-qcamera-daemon
+    class late_start
+    user camera
+    group camera system inet input graphics
 
 #fingerprint service
 service fingerprintd /system/bin/fingerprintd
