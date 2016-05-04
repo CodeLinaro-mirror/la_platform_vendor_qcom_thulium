@@ -234,3 +234,6 @@ Camera.no_navigation_bar=true
 
 #system prop for setting Auto related features
 ro.hardware.type=automotive
+
+#system prop for enabling boot optimization related changes
+AUTOPLATFORM_BOOT=true
