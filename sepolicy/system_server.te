@@ -27,3 +27,8 @@
 
 allow system_server { vnwvehicleservice_app_data_file} :file rw_file_perms;
 allow system_server { vnwvehicleservice_app_data_file} :dir r_dir_perms;
+allow system_server camera_device:chr_file { open read write ioctl};
+allow system_server camera_data_file:dir search;
+allow system_server camera_data_file:sock_file write;
+allow system_server mm-qcamerad:unix_dgram_socket sendto;
+allow system_server camera_data_file:file { open read write getattr};
