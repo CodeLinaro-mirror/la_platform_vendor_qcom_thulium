@@ -6,7 +6,7 @@ LOCAL_PATH := $(call my-dir)
 ifneq ($(strip $(TARGET_NO_BOOTLOADER)),true)
 
 # Compile
-include bootable/bootloader/lk/AndroidBoot.mk
+-include bootable/bootloader/lk/AndroidBoot.mk
 
 $(INSTALLED_BOOTLOADER_MODULE): $(TARGET_EMMC_BOOTLOADER) | $(ACP)
 	$(transform-prebuilt-to-target)
@@ -25,10 +25,8 @@ ifeq ($(KERNEL_DEFCONFIG),)
       KERNEL_DEFCONFIG := msm_defconfig
     endif
 endif
-ifeq ($(TARGET_KERNEL_SOURCE),)
-     TARGET_KERNEL_SOURCE := kernel
-endif
-include $(TARGET_KERNEL_SOURCE)/AndroidKernel.mk
+
+-include kernel/AndroidKernel.mk
 
 $(INSTALLED_KERNEL_TARGET): $(TARGET_PREBUILT_KERNEL) | $(ACP)
 	$(transform-prebuilt-to-target)
@@ -53,14 +51,6 @@ include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
 LOCAL_MODULE       := gpio-keys.kl
-LOCAL_MODULE_TAGS  := optional eng
-LOCAL_MODULE_CLASS := ETC
-LOCAL_SRC_FILES    := $(LOCAL_MODULE)
-LOCAL_MODULE_PATH  := $(TARGET_OUT_KEYLAYOUT)
-include $(BUILD_PREBUILT)
-
-include $(CLEAR_VARS)
-LOCAL_MODULE       := qpnp_pon.kl
 LOCAL_MODULE_TAGS  := optional eng
 LOCAL_MODULE_CLASS := ETC
 LOCAL_SRC_FILES    := $(LOCAL_MODULE)
@@ -180,12 +170,12 @@ endif
 # extra images
 #----------------------------------------------------------------------
 #ifeq (, $(wildcard vendor/qcom/build/tasks/generate_extra_images.mk))
-include device/qcom/common/generate_extra_images.mk
+-include $(DEVICE_DIR)/qcom/common/generate_extra_images.mk
 #endif
 
 #----------------------------------------------------------------------
 # pick up additional files for Tiny Android builds
 #----------------------------------------------------------------------
 #ifeq ($(BUILD_TINY_ANDROID), true)
-#include device/qcom/common/rootdir/Android.mk
+#include $(DEVICE_DIR)/qcom/common/rootdir/Android.mk
 #endif
