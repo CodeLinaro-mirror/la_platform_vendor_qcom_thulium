@@ -24,7 +24,7 @@ TARGET_NO_KERNEL := false
 BOARD_USES_GENERIC_AUDIO := true
 USE_CAMERA_STUB := true
 include $(VENDOR_DIR)/msm8996/BoardConfigVendor.mk
-
+TARGET_COMPILE_WITH_MSM_KERNEL := true
 MINIMAL_FONT_FOOTPRINT := true
 
 # Some framework code requires this to enable BT
