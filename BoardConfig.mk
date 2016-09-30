@@ -139,3 +139,5 @@ TARGET_USE_MDTP := true
 BOARD_SEPOLICY_DIRS := \
     device/qcom/msm8996/sepolicy
 
+# Flag to enable ethernet for targets
+TARGET_USES_ETHERNET := true
