@@ -46,8 +46,8 @@ media.aac_51_output_enabled=true
 mm.enable.smoothstreaming=true
 #185971 is decimal sum of supported parsers in AAL
 #37491 is decimal sum of supported codecs in AAL
-#codecs:(PARSER_)AAC AC3 AMR_NB AMR_WB ASF AVI DTS FLV 3GP 3G2 MKV MP2PS MP2TS MP3 OGG QCP WAV FLAC AIFF APE MOV
-mm.enable.qcom_parser=17825791
+#codecs:(PARSER_)AAC AC3 AMR_NB AMR_WB ASF AVI DTS FLV 3GP 3G2 MKV MP2PS MP2TS MP3 OGG QCP WAV FLAC AIFF APE
+mm.enable.qcom_parser=1048575
 persist.mm.enable.prefetch=true
 
 # Additional i/p buffer in case of encoder DCVS
