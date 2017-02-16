@@ -4,8 +4,8 @@
 #
 
 TARGET_BOARD_PLATFORM := msm8996
-# This value will be shown on fastboot menu
-TARGET_BOOTLOADER_BOARD_NAME := QC_Reference_Phone
+TARGET_BOOTLOADER_BOARD_NAME := msm8996
+TARGET_BOARD_TYPE := auto
 
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
@@ -19,9 +19,9 @@ TARGET_2ND_ARCH_VARIANT := armv7-a-neon
 TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
 ifneq ($(TARGET_USES_AOSP), true)
-TARGET_2ND_CPU_VARIANT := generic
+TARGET_2ND_CPU_VARIANT := cortex-a53
 else
-TARGET_2ND_CPU_VARIANT := generic
+TARGET_2ND_CPU_VARIANT := cortex-a9
 endif
 
 TARGET_NO_BOOTLOADER := false
@@ -73,12 +73,13 @@ else
     BOARD_KERNEL_CMDLINE += console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0
 endif
 
-BOARD_KERNEL_CMDLINE += androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x237 ehci-hcd.park=3 lpm_levels.sleep_disabled=1 cma=32M@0-0xffffffff androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE += androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x237 ehci-hcd.park=3 lpm_levels.sleep_disabled=1 cma=16M@0-0xffffffff androidboot.selinux=permissive
 endif
 
 BOARD_SECCOMP_POLICY := device/qcom/$(TARGET_BOARD_PLATFORM)/seccomp
 
 BOARD_EGL_CFG := device/qcom/$(TARGET_BOARD_PLATFORM)/egl.cfg
+BOARD_KERNEL_SEPARATED_DT := true
 
 BOARD_KERNEL_BASE        := 0x80000000
 BOARD_KERNEL_PAGESIZE    := 4096
@@ -88,7 +89,7 @@ BOARD_RAMDISK_OFFSET     := 0x02200000
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-android-
-TARGET_USES_UNCOMPRESSED_KERNEL := false
+TARGET_USES_UNCOMPRESSED_KERNEL := true
 
 MAX_EGL_CACHE_KEY_SIZE := 12*1024
 MAX_EGL_CACHE_SIZE := 2048*1024
@@ -129,10 +130,17 @@ USE_SENSOR_MULTI_HAL := true
 # Enable build with MSM kernel
 TARGET_COMPILE_WITH_MSM_KERNEL := true
 
+# If we are using a uncompressed kernel we will patch the
+# kernel image manually to prepend additional info about
+# the location of the device tree blobs and append the blobs
+# themselves. The kernel should not try to append the dtb itself
+# if this is the case
+ifneq ($(TARGET_USES_UNCOMPRESSED_KERNEL), true)
 TARGET_KERNEL_APPEND_DTB := true
+endif
 # Added to indicate that protobuf-c is supported in this build
 PROTOBUF_SUPPORTED := false
-
+TARGET_KERNEL_DTB_LIST := msm8996pro-auto-adp.dtb msm8996-v3-pm8004-mmxf-adp.dtb msm8996-v3-pm8004-agave-adp-lite.dtb msm8996pro-auto-adp-lite.dtb msm8996pro-auto-cdp.dtb msm8996pro-auto-adp-lite.dtb apq8096pro-v1.1-auto-adp.dtb apq8096pro-v1.1-auto-adp.dtb apq8096pro-v1.1-auto-adp-lite.dtb apq8096pro-v1.1-auto-cdp.dtbmsm8996-v2-pmi8994-cdp.dtb msm8996-v2-pmi8994-mtp.dtb msm8996-v2-pmi8994-pmk8001-cdp.dtb msm8996-v2-pmi8994-pmk8001-mtp.dtb msm8996-v2-dtp.dtb msm8996-v3-auto-cdp.dtb msm8996-v3-auto-adp.dtb msm8996-v3-pmi8994-cdp.dtb msm8996-v3-pmi8994-mtp.dtb msm8996-v3-pmi8996-cdp.dtb msm8996-v3-pmi8996-mtp.dtb msm8996-v3-pmi8996-pmk8001-cdp.dtb msm8996-v3-pmi8996-pmk8001-mtp.dtb msm8996-v3-dtp.dtb msm8996-v3-pm8004-agave-adp.dtb
 #Add NON-HLOS files for ota upgrade
 ADD_RADIO_FILES := true
 TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm

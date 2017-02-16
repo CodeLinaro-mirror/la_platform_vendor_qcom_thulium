@@ -20,9 +20,9 @@ endif
 #----------------------------------------------------------------------
 ifeq ($(KERNEL_DEFCONFIG),)
     ifeq ($(TARGET_BUILD_VARIANT),user)
-      KERNEL_DEFCONFIG := msm-perf_defconfig
+      KERNEL_DEFCONFIG := msm-auto-perf_defconfig
     else
-      KERNEL_DEFCONFIG := msm_defconfig
+      KERNEL_DEFCONFIG := msm-auto_defconfig
     endif
 endif
 
@@ -30,8 +30,22 @@ ifeq ($(TARGET_KERNEL_SOURCE),)
      TARGET_KERNEL_SOURCE := kernel
 endif
 include $(TARGET_KERNEL_SOURCE)/AndroidKernel.mk
+PATCH_KERNEL_TOOL := $(HOST_OUT_EXECUTABLES)/packkernelimg$(HOST_EXECUTABLE_SUFFIX)
 
-$(INSTALLED_KERNEL_TARGET): $(TARGET_PREBUILT_KERNEL) | $(ACP)
+
+ifneq ($(TARGET_KERNEL_DTB_LIST),)
+$(info Selective dtb list : $(TARGET_KERNEL_DTB_LIST))
+KERNEL_PATCH_EXTRA_ARGS := --dt_list "$(TARGET_KERNEL_DTB_LIST)"
+else
+KERNEL_PATCH_EXTRA_ARGS :=
+endif
+
+$(INSTALLED_KERNEL_TARGET): $(TARGET_PREBUILT_KERNEL) $(PATCH_KERNEL_TOOL) | $(ACP)
+
+ifeq ($(TARGET_USES_UNCOMPRESSED_KERNEL),true)
+	$(info Uncompressed kernel in use.Patching image)
+	$(PATCH_KERNEL_TOOL) --kernel $(TARGET_PREBUILT_KERNEL) --dt $(KERNEL_OUT)/arch/$(KERNEL_ARCH)/boot/dts/qcom $(KERNEL_PATCH_EXTRA_ARGS)
+endif
 	$(transform-prebuilt-to-target)
 
 #----------------------------------------------------------------------
