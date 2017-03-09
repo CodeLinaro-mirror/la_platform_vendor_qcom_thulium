@@ -213,6 +213,12 @@ ifneq (,$(strip $(wildcard $(PRODUCT_RENDERING_ENGINE_REVLIB))))
         MULTI_LANG_ENGINE := REVERIE
 endif
 
+
+#for wlan
+PRODUCT_PACKAGES += \
+	wificond \
+	wifilogd
+
 #Enable keymaster Impl HAL Compilation
 PRODUCT_PACKAGES += android.hardware.keymaster@3.0-impl
 #Enable Lights Impl HAL Compilation
