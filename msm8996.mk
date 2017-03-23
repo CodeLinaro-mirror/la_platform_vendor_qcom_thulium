@@ -191,8 +191,6 @@ PRODUCT_PACKAGES += \
 # Add the overlay path
 #PRODUCT_PACKAGE_OVERLAYS := $(QCPATH)/qrdplus/Extension/res \
         $(PRODUCT_PACKAGE_OVERLAYS)
-#Add the overlay path
-PRODUCT_PACKAGE_OVERLAYS += packages/service/Car/car_product/overlay
 
 # Enable logdumpd service only for non-perf bootimage
 ifeq ($(findstring perf,$(KERNEL_DEFCONFIG)),)
