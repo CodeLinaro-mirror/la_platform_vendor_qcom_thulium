@@ -32,6 +32,8 @@ on early-init
     mkdir /bt_firmware 0771 system system
     symlink /data/tombstones /tombstones
     mkdir /dsp 0771 media media
+    write /sys/kernel/debug/bootkpi/kpi_values "M - INITRC Userspace Start"
+
 
 on fs
     wait /dev/block/bootdevice
@@ -90,7 +92,20 @@ on post-fs-data
    chmod 0660 /dev/cpuset/camera-daemon/tasks
 
 on property:init.svc.bootanim=running
+    write /sys/kernel/debug/bootkpi/kpi_values "K - USER Boot Animation Start"
     write /sys/class/leds/wled/brightness 4095
+
+on property:init.svc.zygote=running
+    write /sys/kernel/debug/bootkpi/kpi_values "M - USER Zygote Start"
+
+on property:init.svc.media=running
+    write /sys/kernel/debug/bootkpi/kpi_values "M - USER MediaServer Start"
+
+on property:sys.boot_completed=1
+    write /sys/kernel/debug/bootkpi/kpi_values "K - USER Android Boot Complete"
+
+on property:init.svc.surfaceflinger=running
+    write /sys/kernel/debug/bootkpi/kpi_values "M - USER SurfaceFlinger Start"
 
 on boot
     start rmt_storage
