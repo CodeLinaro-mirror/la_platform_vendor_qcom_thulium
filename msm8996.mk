@@ -205,6 +205,16 @@ PRODUCT_PACKAGES += vehicle.default
 PRODUCT_PACKAGES += \
     fs_config_files
 
+# neutrino
+PRODUCT_PACKAGES += \
+    DWC_ETH_QOS.ko
+
+# Open-avb
+PRODUCT_PACKAGES += \
+    openavb_harness \
+    gptp \
+    mrpd
+
 # Add the overlay path
 #PRODUCT_PACKAGE_OVERLAYS := $(QCPATH)/qrdplus/Extension/res \
         $(PRODUCT_PACKAGE_OVERLAYS)
