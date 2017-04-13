@@ -177,10 +177,12 @@ Camera.no_navigation_bar=true
 
 #property for game detection feature
 debug.enable.gamed=0
-
+ro.hardware.type=automotive
 #Disable face beautification
 persist.ts.postmakeup=false
 persist.ts.rtmakeup=false
+#system prop for setting sensor hal
+ro.hardware.sensors=msm8996_auto
 
 #Enable device orientation sensor
 ro.qti.sensors.dev_ori=false

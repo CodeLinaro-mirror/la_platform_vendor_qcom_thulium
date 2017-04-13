@@ -49,7 +49,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heapgrowthlimit=256m
 $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 $(call inherit-product, device/qcom/common/common64.mk)
-
+$(call inherit-product, packages/services/Car/car_product/build/car.mk)
 #msm8996 platform WLAN Chipset
 WLAN_CHIPSET := qca_cld
 
@@ -83,8 +83,15 @@ PRODUCT_COPY_FILES += \
 #Android EGL implementation
 PRODUCT_PACKAGES += libGLES_android
 
+PRODUCT_COPY_FILES += \
+    packages/services/Car/car_product/init/init.bootstat.rc:root/init.bootstat.rc \
+    packages/services/Car/car_product/init/init.car.rc:root/init.car.rc
+
 # Audio configuration file
 -include $(TOPDIR)hardware/qcom/audio/configs/msm8996/msm8996.mk
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/car_core_hardware.xml:system/etc/permissions/car_core_hardware.xml \
+    frameworks/native/data/etc/android.hardware.type.automotive.xml:system/etc/permissions/android.hardware.type.automotive.xml
 
 # WLAN driver configuration files
 PRODUCT_COPY_FILES += \
@@ -108,6 +115,26 @@ PRODUCT_PACKAGES += \
     libantradio \
     antradio_app \
     libvolumelistener
+
+#Car apps
+PRODUCT_PACKAGES += \
+    car-apps-common \
+    car-radio-service \
+    car-stream-ui-lib \
+    car-stream-lib \
+    CarSettings \
+    CarLensPickerApp \
+    CarNotificationsApp \
+    CarTrustAgentService \
+    LocalMediaPlayer \
+    SystemUpdater \
+    OverviewApp \
+    CarHvacApp \
+    CarRadioApp \
+    CarMediaApp \
+    CarLatinIME \
+    Stream \
+    CarDialerApp
 
 # Gralloc
 PRODUCT_PACKAGES += \
@@ -165,11 +192,15 @@ PRODUCT_COPY_FILES += \
     device/qcom/msm8996/msm_irqbalance.conf:system/vendor/etc/msm_irqbalance.conf
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    camera.disable_zsl_mode=1
-
+    camera.disable_zsl_mode=1 \
+    android.car.drawer.unlimited=true \
+    com.android.car.radio.demo=true \
+    com.android.car.radio.demo.dual=true
 # List of AAPT configurations
 PRODUCT_AAPT_CONFIG += xlarge large
 
+# default hal to make VNS work
+PRODUCT_PACKAGES += vehicle.default
 #for android_filesystem_config.h
 PRODUCT_PACKAGES += \
     fs_config_files
@@ -196,6 +227,12 @@ endif
 ifneq (,$(strip $(wildcard $(PRODUCT_RENDERING_ENGINE_REVLIB))))
         MULTI_LANG_ENGINE := REVERIE
 endif
+
+
+#for wlan
+PRODUCT_PACKAGES += \
+	wificond \
+	wifilogd
 
 #Enable keymaster Impl HAL Compilation
 PRODUCT_PACKAGES += android.hardware.keymaster@3.0-impl
