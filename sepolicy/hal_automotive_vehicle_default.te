@@ -26,7 +26,7 @@
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 type hal_automotive_vehicle_default, domain;
-hal_impl_domain(hal_automotive_vehicle_default, hal_automotive_vehicle)
+#hal_impl_domain(hal_automotive_vehicle_default, hal_automotive_vehicle)
 
 type hal_automotive_vehicle_default_exec, exec_type, file_type;
 init_daemon_domain(hal_automotive_vehicle_default)
