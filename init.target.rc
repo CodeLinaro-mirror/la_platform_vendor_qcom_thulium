@@ -125,7 +125,7 @@ service qvrd /system/vendor/bin/qvrservice
 service per_mgr system/bin/pm-service
     class core
     user system
-    group system net_raw
+    group system
     ioprio rt 4
 
 service per_proxy /system/bin/pm-proxy
@@ -343,7 +343,7 @@ service ims_rtp_daemon /system/bin/ims_rtp_daemon
 service imscmservice /system/bin/imscmservice
    class main
    user system
-   group radio diag log
+   group radio diag inet log
    disabled
 
 on property:sys.ims.DATA_DAEMON_STATUS=1
