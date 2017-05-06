@@ -155,6 +155,3 @@ HAVE_SYNAPTICS_DSX_FW_UPGRADE := true
 
 BOARD_HAL_STATIC_LIBRARIES := libhealthd.msm
 
-# Add sepolicy folder
-BOARD_SEPOLICY_DIRS := \
-    device/qcom/msm8996/sepolicy
