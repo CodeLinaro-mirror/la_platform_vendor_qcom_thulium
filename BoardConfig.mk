@@ -77,6 +77,8 @@ TARGET_USES_ION := true
 TARGET_USES_NEW_ION_API :=true
 TARGET_USES_HWC2 := true
 TARGET_USES_GRALLOC1 := true
+TARGET_USES_QCOM_DISPLAY_BSP := true
+TARGET_USES_COLOR_METADATA := true
 
 ifneq ($(TARGET_USES_AOSP),true)
 TARGET_USES_QCOM_BSP := true
@@ -121,8 +123,6 @@ ifneq ($(TARGET_USES_AOSP), true)
 #Enable HW based full disk encryption
 TARGET_HW_DISK_ENCRYPTION := true
 endif
-#Enable PD locater/notifier
-TARGET_PD_SERVICE_ENABLED := true
 
 BOARD_QTI_CAMERA_32BIT_ONLY := true
 TARGET_BOOTIMG_SIGNED := true
