@@ -237,7 +237,8 @@ PRODUCT_PACKAGES += \
 
 # neutrino
 PRODUCT_PACKAGES += \
-    DWC_ETH_QOS.ko
+    DWC_ETH_QOS.ko \
+    ethtool
 
 # Open-avb
 PRODUCT_PACKAGES += \
