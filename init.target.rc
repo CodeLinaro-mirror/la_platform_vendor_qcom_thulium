@@ -122,6 +122,8 @@ on boot
    insmod /system/lib/modules/qca_cld/qca_cld_wlan.ko
    setprop wlan.driver.status "ok"
 
+# start Neutrino ethernet driver
+    insmod /system/lib/modules/DWC_ETH_QOS.ko
 
 #start camera server as daemon
 service qcamerasvr /system/bin/mm-qcamera-daemon
