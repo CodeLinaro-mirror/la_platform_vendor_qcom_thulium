@@ -118,12 +118,12 @@ on boot
     write /proc/sys/kernel/sched_boost 1
     write /sys/devices/soc/75ba000.i2c/i2c-12/12-0020/input/input0/update_fw 1
 
+# start Neutrino ethernet driver
+    insmod /system/lib/modules/DWC_ETH_QOS.ko
+
 #Load WLAN driver
    insmod /system/lib/modules/qca_cld/qca_cld_wlan.ko
    setprop wlan.driver.status "ok"
-
-# start Neutrino ethernet driver
-    insmod /system/lib/modules/DWC_ETH_QOS.ko
 
 #start camera server as daemon
 service qcamerasvr /system/bin/mm-qcamera-daemon
