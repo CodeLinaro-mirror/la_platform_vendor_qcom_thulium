@@ -242,6 +242,8 @@ PRODUCT_PACKAGES += android.hardware.health@1.0-impl \
                    libhealthd.msm
 
 PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0-hal-service
+PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0-manager-lib-shared
+
 #for android_filesystem_config.h
 PRODUCT_PACKAGES += \
     fs_config_files
