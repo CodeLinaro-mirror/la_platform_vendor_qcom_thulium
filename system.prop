@@ -97,6 +97,8 @@ persist.fuse_sdcard=true
 qcom.bluetooth.soc=rome
 persist.service.bt.a2dp.sink=true
 
+persist.service.bt.hfp.client=true
+
 #system prop for wipower support
 ro.bluetooth.wipower=true
 
