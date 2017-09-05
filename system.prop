@@ -226,5 +226,4 @@ ro.sys.fw.bg_apps_limit=60
 Camera.no_navigation_bar=true
 #Camera properties
 persist.camera.af.infinity=1
-persist.camera.swtnr.preview=1
 persist.camera.analysis.enable=1
