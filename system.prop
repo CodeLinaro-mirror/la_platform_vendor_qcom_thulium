@@ -74,6 +74,9 @@ persist.timed.enable=true
 # system property for maximum number of HFP client connections
 bt.max.hfpclient.connections=1
 
+#system prop for gps time update
+ro.qcom.gpstimeupdate.period=720
+
 # System property for cabl
 ro.qualcomm.cabl=2
 
