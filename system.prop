@@ -185,3 +185,6 @@ ro.qti.sensors.dev_ori=false
 ro.qti.sensors.pmd=false
 ro.qti.sensors.sta_detect=false
 ro.qti.sensors.mot_detect=false
+
+#Disable backpressure
+debug.sf.disable_backpressure=1
