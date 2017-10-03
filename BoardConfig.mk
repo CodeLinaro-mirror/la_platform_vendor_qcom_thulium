@@ -168,7 +168,7 @@ endif
 USE_SENSOR_MULTI_HAL := true
 
 #Enable early mount support for mmc/ufs
-EARLY_MOUNT_SUPPORT := false
+EARLY_MOUNT_SUPPORT := true
 
 # Enable build with MSM kernel
 TARGET_COMPILE_WITH_MSM_KERNEL := true
