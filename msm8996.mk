@@ -246,6 +246,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # List of AAPT configurations
 PRODUCT_AAPT_CONFIG += xlarge large
 
+# default hal to make VNS work
+PRODUCT_PACKAGES += vehicle.default
+
 # Powerhint configuration file
 PRODUCT_COPY_FILES += \
 device/qcom/msm8996/powerhint.xml:system/etc/powerhint.xml
@@ -256,7 +259,7 @@ PRODUCT_PACKAGES += android.hardware.health@1.0-impl \
                    android.hardware.health@1.0-service \
                    libhealthd.msm
 
-PRODUCT_PACKAGES += vendor.qti.hardware.automotive.vehicle@1.0-service
+PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0-hal-service
 PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0-manager-lib-shared
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 
