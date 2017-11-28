@@ -268,7 +268,8 @@ PRODUCT_PACKAGES += \
 # neutrino
 PRODUCT_PACKAGES += \
     DWC_ETH_QOS.ko \
-    ethtool
+    ethtool \
+    ntn_config.ini
 
 # Open-avb
 PRODUCT_PACKAGES += \
