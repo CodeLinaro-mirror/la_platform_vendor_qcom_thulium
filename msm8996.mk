@@ -21,7 +21,7 @@ ENABLE_AB ?= true
 # Disable QTIC until it's brought up in split system/vendor
 # configuration to avoid compilation breakage.
 ifeq ($(ENABLE_VENDOR_IMAGE), true)
-#TARGET_USES_QTIC := false
+TARGET_USES_QTIC := false
 endif
 
 BOARD_HAVE_QCOM_FM := true
