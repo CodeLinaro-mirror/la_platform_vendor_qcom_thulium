@@ -33,7 +33,8 @@ on early-init
     symlink /data/tombstones /tombstones
     mkdir /dsp 0771 media media
     write /sys/kernel/debug/bootkpi/kpi_values "M - INITRC Userspace Start"
-
+#Load ADV7481 driver
+    insmod /vendor/lib/modules/adv7481.ko
 
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
