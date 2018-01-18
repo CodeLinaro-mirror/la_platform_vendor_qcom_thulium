@@ -132,6 +132,10 @@ PRODUCT_PACKAGES += \
     wpa_supplicant_overlay.conf \
     p2p_supplicant_overlay.conf
 
+#for automative, hostapd_sap2.conf
+ifeq ($(TARGET_BOARD_AUTO),true)
+PRODUCT_PACKAGES += hostapd-sap2.conf
+endif
 
 #for wlan
 PRODUCT_PACKAGES += \
