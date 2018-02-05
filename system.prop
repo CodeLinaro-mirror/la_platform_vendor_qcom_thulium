@@ -28,6 +28,7 @@ dalvik.vm.heapsize=36m
 dev.pm.dyn_samplingrate=1
 persist.demo.hdmirotationlock=false
 sdm.debug.disable_skip_validate=1
+debug.sf.recomputecrop=0
 
 #ro.hdmi.enable=true
 #
@@ -165,6 +166,10 @@ Camera.no_navigation_bar=true
 
 #property for game detection feature
 debug.enable.gamed=0
+
+#properties for limiting preview size in camera
+persist.vendor.camera.display.umax=1920x1080
+persist.vendor.camera.display.lmax=1280x720
 
 #Disable face beautification
 persist.ts.postmakeup=false
