@@ -98,8 +98,17 @@ on property:sys.boot_completed=1
 on property:init.svc.surfaceflinger=running
     write /sys/kernel/debug/bootkpi/kpi_values "M - USER SurfaceFlinger Start"
 
+on property:sys.boot_completed=1
+# start Neutrino ethernet driver
+    insmod /system/lib/modules/DWC_ETH_QOS.ko
+
+on property:init.svc.surfaceflinger=running
+#Load WLAN driver
+   insmod /vendor/lib/modules/qca_cld3_wlan.ko
+   setprop wlan.driver.status "ok"
+
 on boot
-    start rmt_storage
+#    start rmt_storage
     start rfs_access
 # access permission for secure touch
     chmod 0660 /sys/devices/soc/75ba000.i2c/i2c-12/12-004a/secure_touch_enable
@@ -108,13 +117,6 @@ on boot
     chown system drmrpc /sys/devices/soc/75ba000.i2c/i2c-12/12-004a/secure_touch
     write /proc/sys/kernel/sched_boost 1
     write /sys/devices/soc/75ba000.i2c/i2c-12/12-0020/input/input0/update_fw 1
-
-# start Neutrino ethernet driver
-    insmod /system/lib/modules/DWC_ETH_QOS.ko
-
-#Load WLAN driver
-   insmod /vendor/lib/modules/qca_cld3_wlan.ko
-   setprop wlan.driver.status "ok"
 
 #Load ADV7481 driver
    insmod /vendor/lib/modules/adv7481.ko
@@ -153,6 +155,7 @@ service per_mgr /vendor/bin/pm-service
     user system
     group system net_raw
     ioprio rt 4
+    disabled
 
 service per_proxy /vendor/bin/pm-proxy
     class core
