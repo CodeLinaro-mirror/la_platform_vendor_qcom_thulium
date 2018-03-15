@@ -303,6 +303,7 @@ PRODUCT_PACKAGES += \
     openavb_harness \
     gptp \
     mrpd \
+    audio.eavb.default \
     gptp_cfg.ini \
     endpoint.ini \
     tinyalsa_talker.ini \
@@ -317,7 +318,9 @@ PRODUCT_PACKAGES += \
     mpeg2ts_file_listener.ini \
     mpeg2ts_stream_listener.ini \
     wav_file_talker.ini \
-    wav_file_listener.ini
+    wav_file_listener.ini \
+    audio_stream_talker.ini \
+    audio_stream_listener.ini
 
 # Add the overlay path
 #PRODUCT_PACKAGE_OVERLAYS := $(QCPATH)/qrdplus/Extension/res \
