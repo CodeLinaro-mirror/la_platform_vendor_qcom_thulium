@@ -98,6 +98,8 @@ persist.service.bt.hfp.client=true
 
 persist.service.bt.avrcp.controller=true
 
+persist.bt.a2dp.delay_report_sink=true
+
 #
 #snapdragon value add features
 #
