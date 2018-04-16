@@ -100,6 +100,9 @@ persist.service.bt.avrcp.controller=true
 
 persist.bt.a2dp.delay_report_sink=true
 
+# property to disable/enable A2DP(Sink) aptX decoder
+persist.bt.a2dp.decoder.aptx=false
+
 #
 #snapdragon value add features
 #
