@@ -117,7 +117,7 @@ on property:sys.boot_completed=1
     write /sys/devices/system/memory/probe "0x170000000"
     write /sys/devices/system/memory/memory23/state "online_movable"
 # start Neutrino ethernet driver
-    insmod /system/lib/modules/DWC_ETH_QOS.ko
+    insmod /vendor/lib/modules/DWC_ETH_QOS.ko
 
 on property:sys.boot_completed=1
 #start AIS server as daemon
