@@ -1,6 +1,5 @@
-TARGET_BOARD_AUTO := true
 TARGET_USES_AOSP := true
-TARGET_USES_AOSP_FOR_AUDIO := false
+TARGET_USES_AOSP_FOR_AUDIO := true
 TARGET_USES_QCOM_BSP := false
 
 ifeq ($(TARGET_USES_AOSP),true)
@@ -8,7 +7,7 @@ TARGET_DISABLE_DASH := true
 endif
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8996/overlay
-TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
+TARGET_ENABLE_QC_AV_ENHANCEMENTS := false
 
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
@@ -21,10 +20,10 @@ ENABLE_AB ?= true
 # Disable QTIC until it's brought up in split system/vendor
 # configuration to avoid compilation breakage.
 ifeq ($(ENABLE_VENDOR_IMAGE), true)
-TARGET_USES_QTIC := false
+#TARGET_USES_QTIC := false
 endif
 
-BOARD_HAVE_QCOM_FM := true
+BOARD_HAVE_QCOM_FM := false
 TARGET_USES_NQ_NFC := false # bring-up hack
 BOARD_FRP_PARTITION_NAME :=frp
 
@@ -73,7 +72,7 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 $(call inherit-product, device/qcom/common/common64.mk)
 $(call inherit-product, packages/services/Car/car_product/build/car.mk)
 #msm8996 platform WLAN Chipset
-WLAN_CHIPSET := qca_cld3
+WLAN_CHIPSET := qca_cld
 
 
 # system prop for opengles version
@@ -89,19 +88,19 @@ PRODUCT_DEVICE := msm8996
 PRODUCT_BRAND := Android
 PRODUCT_MODEL := MSM8996 for arm64
 
-PRODUCT_BOOT_JARS += tcmiface
-PRODUCT_BOOT_JARS += telephony-ext
+#PRODUCT_BOOT_JARS += tcmiface
+#PRODUCT_BOOT_JARS += telephony-ext
 
 PRODUCT_PACKAGES += telephony-ext
 
 ifneq ($(strip $(QCPATH)),)
+#Android oem shutdown hook
 PRODUCT_BOOT_JARS += oem-services
-PRODUCT_BOOT_JARS += WfdCommon
 endif
 
-ifeq ($(strip $(BOARD_HAVE_QCOM_FM)),true)
-PRODUCT_BOOT_JARS += qcom.fmradio
-endif #BOARD_HAVE_QCOM_FM
+#ifeq ($(strip $(BOARD_HAVE_QCOM_FM)),true)
+#PRODUCT_BOOT_JARS += qcom.fmradio
+#endif #BOARD_HAVE_QCOM_FM
 
 DEVICE_MANIFEST_FILE := device/qcom/msm8996/manifest.xml
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
@@ -121,8 +120,7 @@ PRODUCT_COPY_FILES += \
 
 # WLAN driver configuration files
 PRODUCT_COPY_FILES += \
-    device/qcom/msm8996/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/WCNSS_qcom_cfg.ini \
-    device/qcom/msm8996/wifi_concurrency_cfg.txt:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wifi_concurrency_cfg.txt
+    device/qcom/msm8996/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/WCNSS_qcom_cfg.ini
 
 # MIDI feature
 PRODUCT_COPY_FILES += \
@@ -132,10 +130,6 @@ PRODUCT_PACKAGES += \
     wpa_supplicant_overlay.conf \
     p2p_supplicant_overlay.conf
 
-#for automative, hostapd_sap2.conf
-ifeq ($(TARGET_BOARD_AUTO),true)
-PRODUCT_PACKAGES += hostapd-sap2.conf
-endif
 
 #for wlan
 PRODUCT_PACKAGES += \
@@ -249,42 +243,23 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # List of AAPT configurations
 PRODUCT_AAPT_CONFIG += xlarge large
 
+# default hal to make VNS work
+PRODUCT_PACKAGES += vehicle.default
 # Powerhint configuration file
 PRODUCT_COPY_FILES += \
 device/qcom/msm8996/powerhint.xml:system/etc/powerhint.xml
 
 #Healthd packages
-PRODUCT_PACKAGES += android.hardware.health@1.0-impl \
-                   android.hardware.health@1.0-convert \
-                   android.hardware.health@1.0-service \
+PRODUCT_PACKAGES += android.hardware.health@2.0-impl \
+                   android.hardware.health@2.0-convert \
+                   android.hardware.health@2.0-service \
                    libhealthd.msm
 
 PRODUCT_PACKAGES += vendor.qti.hardware.automotive.vehicle@1.0-service
-PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0-manager-lib-shared
-PRODUCT_FULL_TREBLE_OVERRIDE := true
+PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0-manager-lib
+PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0
 
-#CAN utils
-PRODUCT_PACKAGES += candump \
-                    cansend \
-                    bcmserver \
-                    can-calc-bit-timing \
-                    canbusload \
-                    canfdtest \
-                    cangen \
-                    cangw \
-                    canlogserver \
-                    canplayer \
-                    cansniffer \
-                    isotpdump \
-                    isotprecv \
-                    isotpsend \
-                    isotpserver \
-                    isotptun \
-                    log2asc \
-                    log2long \
-                    slcan_attach \
-                    slcand \
-                    slcanpty
+PRODUCT_FULL_TREBLE_OVERRIDE := true
 
 PRODUCT_VENDOR_MOVE_ENABLED := true
 
@@ -295,32 +270,13 @@ PRODUCT_PACKAGES += \
 # neutrino
 PRODUCT_PACKAGES += \
     DWC_ETH_QOS.ko \
-    ethtool \
-    ntn_config.ini
+    ethtool
 
 # Open-avb
 PRODUCT_PACKAGES += \
     openavb_harness \
     gptp \
-    mrpd \
-    audio.eavb.default \
-    gptp_cfg.ini \
-    endpoint.ini \
-    tinyalsa_talker.ini \
-    tinyalsa_listener.ini \
-    h264_file_talker.ini \
-    h264_file_listener.ini \
-    h264_stream_listener.ini \
-    mjpeg_file_talker.ini \
-    mjpeg_file_listener.ini \
-    mjpeg_opengl_listener.ini \
-    mpeg2ts_file_talker.ini \
-    mpeg2ts_file_listener.ini \
-    mpeg2ts_stream_listener.ini \
-    wav_file_talker.ini \
-    wav_file_listener.ini \
-    audio_stream_talker.ini \
-    audio_stream_listener.ini
+    mrpd
 
 # Add the overlay path
 #PRODUCT_PACKAGE_OVERLAYS := $(QCPATH)/qrdplus/Extension/res \
@@ -396,10 +352,3 @@ PRODUCT_PROPERTY_OVERRIDES += \
 #system prop for wipower support
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.bluetooth.wipower=true
-
-#Thermal
-PRODUCT_PACKAGES += android.hardware.thermal@1.0-impl \
-                    android.hardware.thermal@1.0-service
-
-KERNEL_MODULES_INSTALL ?= system
-KERNEL_MODULES_OUT := out/target/product/$(PRODUCT_NAME)/$(KERNEL_MODULES_INSTALL)/lib/modules

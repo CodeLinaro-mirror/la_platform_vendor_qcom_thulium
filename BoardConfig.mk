@@ -11,8 +11,8 @@ TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_ABI2 :=
-TARGET_CPU_VARIANT := kryo
-#TARGET_CPU_VARIANT := generic
+#TARGET_CPU_VARIANT := kryo
+TARGET_CPU_VARIANT := generic
 
 TARGET_2ND_ARCH := arm
 TARGET_2ND_ARCH_VARIANT := armv7-a-neon
@@ -23,12 +23,6 @@ TARGET_2ND_CPU_VARIANT := cortex-a53
 else
 TARGET_2ND_CPU_VARIANT := cortex-a9
 endif
-
-BOARD_VENDOR_KERNEL_MODULES := \
-    $(KERNEL_MODULES_OUT)/adv7481.ko \
-    $(KERNEL_MODULES_OUT)/wil6210.ko \
-    $(KERNEL_MODULES_OUT)/msm_11ad_proxy.ko \
-    $(KERNEL_MODULES_OUT)/qca_cld3_wlan.ko
 
 TARGET_NO_BOOTLOADER := false
 TARGET_NO_KERNEL := false
@@ -43,7 +37,6 @@ QTI_S3D := true # Enable S3D GPU compostion
 BOARD_USES_GENERIC_AUDIO := true
 USE_CAMERA_STUB := true
 
-USE_CLANG_PLATFORM_BUILD := true
 
 -include $(QCPATH)/common/msm8996/BoardConfigVendor.mk
 
@@ -106,13 +99,9 @@ endif
 TARGET_USES_ION := true
 TARGET_USES_NEW_ION_API :=true
 TARGET_USES_HWC2 := true
-TARGET_USES_THREEDISPLAYS := true
 TARGET_USES_GRALLOC1 := true
 TARGET_USES_QCOM_DISPLAY_BSP := true
 TARGET_USES_COLOR_METADATA := true
-
-# Enable TV TUNER
-TARGET_USES_TV_TUNER := true
 
 ifneq ($(TARGET_USES_AOSP),true)
 TARGET_USES_QCOM_BSP := true
@@ -125,7 +114,7 @@ else
     BOARD_KERNEL_CMDLINE += console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0
 endif
 
-BOARD_KERNEL_CMDLINE += androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x237 ehci-hcd.park=3 lpm_levels.sleep_disabled=1 cma=16M@0-0xffffffff mem=2G androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE += androidboot.hardware=qcom user_debug=31 msm_rtb.filter=0x237 ehci-hcd.park=3 lpm_levels.sleep_disabled=1 cma=16M@0-0xffffffff androidboot.selinux=permissive
 endif
 
 BOARD_SECCOMP_POLICY := device/qcom/$(TARGET_BOARD_PLATFORM)/seccomp

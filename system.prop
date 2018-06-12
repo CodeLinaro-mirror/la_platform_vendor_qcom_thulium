@@ -27,7 +27,6 @@ debug.gralloc.enable_fb_ubwc=1
 dalvik.vm.heapsize=36m
 dev.pm.dyn_samplingrate=1
 persist.demo.hdmirotationlock=false
-sdm.debug.disable_skip_validate=1
 
 #ro.hdmi.enable=true
 #
@@ -74,14 +73,8 @@ persist.timed.enable=true
 # system property for maximum number of HFP client connections
 bt.max.hfpclient.connections=1
 
-#system prop for gps time update
-ro.qcom.gpstimeupdate.period=720
-
 # System property for cabl
 ro.qualcomm.cabl=2
-
-# Property to enable display default color mode
-vendor.display.enable_default_color_mode=1
 
 #
 # System props for telephony
@@ -97,11 +90,6 @@ persist.service.bt.a2dp.sink=true
 persist.service.bt.hfp.client=true
 
 persist.service.bt.avrcp.controller=true
-
-persist.bt.a2dp.delay_report_sink=true
-
-# property to disable/enable A2DP(Sink) aptX decoder
-persist.bt.a2dp.decoder.aptx=false
 
 #
 #snapdragon value add features
