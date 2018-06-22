@@ -33,24 +33,6 @@ on early-init
     symlink /data/tombstones /tombstones
     mkdir /dsp 0771 media media
     write /sys/kernel/debug/bootkpi/kpi_values "M - INITRC Userspace Start"
-#Hot Add 2G mem
-    write /sys/devices/system/memory/probe "0x100000000"
-    write /sys/devices/system/memory/memory16/state "online_movable"
-    write /sys/devices/system/memory/probe "0x110000000"
-    write /sys/devices/system/memory/memory17/state "online_movable"
-    write /sys/devices/system/memory/probe "0x120000000"
-    write /sys/devices/system/memory/memory18/state "online_movable"
-    write /sys/devices/system/memory/probe "0x130000000"
-    write /sys/devices/system/memory/memory19/state "online_movable"
-    write /sys/devices/system/memory/probe "0x140000000"
-    write /sys/devices/system/memory/memory20/state "online_movable"
-    write /sys/devices/system/memory/probe "0x150000000"
-    write /sys/devices/system/memory/memory21/state "online_movable"
-    write /sys/devices/system/memory/probe "0x160000000"
-    write /sys/devices/system/memory/memory22/state "online_movable"
-    write /sys/devices/system/memory/probe "0x170000000"
-    write /sys/devices/system/memory/memory23/state "online_movable"
-
 
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
