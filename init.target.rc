@@ -175,7 +175,7 @@ service qvrd /system/vendor/bin/qvrservice
 service per_mgr /vendor/bin/pm-service
     class core
     user system
-    group system net_raw
+    group system
     ioprio rt 4
     disabled
 
