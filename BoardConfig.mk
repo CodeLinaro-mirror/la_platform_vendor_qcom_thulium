@@ -15,14 +15,10 @@ TARGET_CPU_VARIANT := kryo
 #TARGET_CPU_VARIANT := generic
 
 TARGET_2ND_ARCH := arm
-TARGET_2ND_ARCH_VARIANT := armv7-a-neon
+TARGET_2ND_ARCH_VARIANT := armv8-a
 TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
-ifneq ($(TARGET_USES_AOSP), true)
-TARGET_2ND_CPU_VARIANT := cortex-a53
-else
-TARGET_2ND_CPU_VARIANT := cortex-a9
-endif
+TARGET_2ND_CPU_VARIANT := cortex-a72
 
 TARGET_NO_BOOTLOADER := false
 TARGET_NO_KERNEL := false
@@ -37,7 +33,7 @@ QTI_S3D := true # Enable S3D GPU compostion
 BOARD_USES_GENERIC_AUDIO := true
 USE_CAMERA_STUB := true
 
-USE_CLANG_PLATFORM_BUILD := true
+#USE_CLANG_PLATFORM_BUILD := true
 
 -include $(QCPATH)/common/msm8996/BoardConfigVendor.mk
 
@@ -67,7 +63,7 @@ else
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x04000000
 BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
-TARGET_RECOVERY_UPDATER_LIBS += librecovery_updater_msm
+#TARGET_RECOVERY_UPDATER_LIBS += librecovery_updater_msm
 endif
 
 ifeq ($(ENABLE_AB), true)
