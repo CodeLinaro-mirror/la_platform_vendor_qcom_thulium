@@ -1,6 +1,6 @@
 ALLOW_MISSING_DEPENDENCIES=true
 TARGET_USES_AOSP := true
-TARGET_USES_AOSP_FOR_AUDIO := true
+TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
 
 ifeq ($(TARGET_USES_AOSP),true)
@@ -303,7 +303,6 @@ endif
 
 # system prop for Bluetooth SOC type
 PRODUCT_PROPERTY_OVERRIDES += \
-    qcom.bluetooth.soc=rome \
     vendor.qcom.bluetooth.soc=rome
 
 # Set this true as ROME which is programmed
