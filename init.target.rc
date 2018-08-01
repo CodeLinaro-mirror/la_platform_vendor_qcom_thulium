@@ -70,6 +70,7 @@ on fs
 
 on init
     write /sys/module/qpnp_rtc/parameters/poweron_alarm 1
+    start audioserver
 
 on post-fs-data
     mkdir /data/tombstones 0771 system system
