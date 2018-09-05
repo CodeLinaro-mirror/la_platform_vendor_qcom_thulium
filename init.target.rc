@@ -399,23 +399,23 @@ service dtseagleservice /system/vendor/bin/dts_eagle_service
 on property:init.svc.dts_configurator=stopped
     start dtseagleservice
 
-on property:init.svc.surfaceflinger=stopped
-    stop ppd
+#on property:init.svc.surfaceflinger=stopped
+#    stop ppd
 
-on property:init.svc.surfaceflinger=running
-    start ppd
+#on property:init.svc.surfaceflinger=running
+#    start ppd
 
-on property:init.svc.surfaceflinger=restarting
-    stop ppd
+#on property:init.svc.surfaceflinger=restarting
+#    stop ppd
 
-on property:init.svc.zygote=stopped
-    stop ppd
+#on property:init.svc.zygote=stopped
+#    stop ppd
 
-on property:init.svc.zygote=running
-    start ppd
+#on property:init.svc.zygote=running
+#    start ppd
 
-on property:init.svc.zygote=restarting
-    stop ppd
+#on property:init.svc.zygote=restarting
+#    stop ppd
 
 service tlocd /system/bin/tloc_daemon
     class late_start
