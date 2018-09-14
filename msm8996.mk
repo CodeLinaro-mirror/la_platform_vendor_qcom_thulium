@@ -230,11 +230,11 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.vr.high_performance.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vr.high_performance.xml
 
 # TV Input Framework
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.software.live_tv.xml:system/etc/permissions/android.software.live_tv.xml
-PRODUCT_PACKAGES += \
-    TvProvider \
-    tv_input.default
+#PRODUCT_COPY_FILES += \
+#    frameworks/native/data/etc/android.software.live_tv.xml:system/etc/permissions/android.software.live_tv.xml
+#PRODUCT_PACKAGES += \
+#    TvProvider \
+#    tv_input.default
 
 # MSM IRQ Balancer configuration file
 PRODUCT_COPY_FILES += \
