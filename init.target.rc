@@ -280,9 +280,6 @@ service usf-post-boot /system/vendor/bin/sh /system/etc/usf_post_boot.sh
     disabled
     oneshot
 
-on property:init.svc.bootanim=stopped
-    start usf-post-boot
-
 service imsqmidaemon /system/vendor/bin/imsqmidaemon
     class main
     user system
@@ -369,11 +366,6 @@ service energy-awareness /system/vendor/bin/energy-awareness
     user root
     group system
     oneshot
-
-service hvdcp_opti /system/vendor/bin/hvdcp_opti
-    class main
-    user root
-    group system wakelock
 
 on charger
     write /sys/devices/system/cpu/cpu2/online 0
