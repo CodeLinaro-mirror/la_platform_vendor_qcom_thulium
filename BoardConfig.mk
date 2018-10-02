@@ -60,7 +60,7 @@ ifeq ($(ENABLE_AB),true)
 #A/B related defines
 AB_OTA_UPDATER := true
 # Full A/B partiton update set
-# AB_OTA_PARTITIONS := xbl rpm tz hyp pmic modem abl boot keymaster cmnlib cmnlib64 system bluetooth
+# AB_OTA_PARTITIONS := xbl rpm tz hyp pmic modem aboot keymaster cmnlib cmnlib64 devcfg bluetooth dsp system boot vendor
 # Subset A/B partitions for Android-only image update
 AB_OTA_PARTITIONS ?= boot system
 BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
