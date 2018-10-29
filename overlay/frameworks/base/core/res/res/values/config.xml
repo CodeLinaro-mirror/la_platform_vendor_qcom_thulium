@@ -44,4 +44,5 @@
 
    <!-- Boolean indicating wifi dbns feature support or not -->
    <bool translatable="false" name="config_wifi_dnbs_support">true</bool>
+   <bool translatable="false" name="config_voice_capable">false</bool>
 </resources>
