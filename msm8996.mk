@@ -267,6 +267,28 @@ PRODUCT_PACKAGES += vendor.qti.hardware.automotive.vehicle@1.0-service
 PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0-manager-lib
 PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0
 
+PRODUCT_PACKAGES += candump \
+                    cansend \
+                    bcmserver \
+                    can-calc-bit-timing \
+                    canbusload \
+                    canfdtest \
+                    cangen \
+                    cangw \
+                    canlogserver \
+                    canplayer \
+                    cansniffer \
+                    isotpdump \
+                    isotprecv \
+                    isotpsend \
+                    isotpserver \
+                    isotptun \
+                    log2asc \
+                    log2long \
+                    slcan_attach \
+                    slcand \
+                    slcanpty
+
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 
 PRODUCT_VENDOR_MOVE_ENABLED := true
