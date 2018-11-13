@@ -33,7 +33,8 @@ on early-init
     symlink /data/tombstones /tombstones
     mkdir /dsp 0771 media media
     write /sys/kernel/debug/bootkpi/kpi_values "M - INITRC Userspace Start"
-
+    write /sys/kernel/debug/bootkpi/kpi_values "M - USER videoearly Start"
+    start videoearly
 
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
@@ -99,7 +100,19 @@ on property:sys.boot_completed=1
 on property:init.svc.surfaceflinger=running
     write /sys/kernel/debug/bootkpi/kpi_values "M - USER SurfaceFlinger Start"
 
+
+# Disable bootanimation per target
+on property:init.svc.videoearly=running
+    setprop debug.sf.nobootanimation 1
+
 on boot
+service videoearly /system/vendor/bin/videoearly 0 /vendor/bin/bootvideo.mp4 0 0 1 3 1 1 0 0 0 0 0
+    class core
+    user root
+    disabled
+    group system media
+    oneshot
+
     start rmt_storage
     start rfs_access
 # access permission for secure touch
@@ -164,6 +177,9 @@ service per_proxy /vendor/bin/pm-proxy
 
 on property:init.svc.per_mgr=running
     start per_proxy
+
+on property:sys.boot_completed=1
+    stop videoearly
 
 on property:sys.shutdown.requested=*
     stop per_proxy
