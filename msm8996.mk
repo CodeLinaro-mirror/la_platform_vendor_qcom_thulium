@@ -3,7 +3,7 @@ TARGET_USES_AOSP := true
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
 TARGET_NO_QTI_WFD := true
-TARGET_NO_QTI_MMPARSER := true
+#TARGET_NO_QTI_MMPARSER := true
 TARGET_NO_TELEPHONY := true
 
 ifeq ($(TARGET_USES_AOSP),true)
@@ -11,7 +11,7 @@ TARGET_DISABLE_DASH := true
 endif
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8996/overlay
-TARGET_ENABLE_QC_AV_ENHANCEMENTS := false
+TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
