@@ -9,8 +9,8 @@
 /dev/block/bootdevice/by-name/system    /                 ext4    ro,barrier=1,discard                                wait,slotselect,verify
 /dev/block/bootdevice/by-name/userdata  /data             ext4    noatime,nosuid,nodev,barrier=1,noauto_da_alloc,discard  wait,fileencryption=ice
 /devices/soc/74a4900.sdhci/mmc_host*    /storage/sdcard1  vfat    nosuid,nodev                                        wait,voldmanaged=sdcard1:auto,encryptable=footer
-#xhci-hcd.0.auto/usb* used for USB drive mounting on automotive
-/devices/*/xhci-hcd.0.auto/usb*         auto              auto    defaults                                            voldmanaged=usb:auto,encryptable=userdata
+#xhci-hcd.*.auto/usb* used for USB drive mounting on automotive
+/devices/*/xhci-hcd.*.auto/usb*         auto              auto    defaults                                            voldmanaged=usb:auto,encryptable=userdata
 /dev/block/bootdevice/by-name/misc      /misc             emmc    defaults                                            defaults
 /dev/block/bootdevice/by-name/dsp       /vendor/dsp              ext4    ro,nosuid,nodev,barrier=1                           wait,slotselect
 /dev/block/bootdevice/by-name/modem     /vendor/firmware_mnt         vfat    ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0  wait,slotselect
