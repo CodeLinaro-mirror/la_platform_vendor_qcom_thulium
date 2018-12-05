@@ -91,6 +91,9 @@ persist.service.bt.hfp.client=true
 
 persist.service.bt.avrcp.controller=true
 
+# true: download phonebook & mch/ich/och in sim, false: not download
+persist.bt.pce.sim=false
+
 #
 #snapdragon value add features
 #
