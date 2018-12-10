@@ -170,7 +170,7 @@ ifeq ($(HOST_OS),linux)
 endif
 
 # Enable sensor multi HAL
-USE_SENSOR_MULTI_HAL := true
+USE_SENSOR_MULTI_HAL := false
 
 #Enable early mount support for mmc/ufs
 EARLY_MOUNT_SUPPORT := true
