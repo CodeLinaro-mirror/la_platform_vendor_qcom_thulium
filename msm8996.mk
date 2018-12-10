@@ -281,7 +281,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     openavb_harness \
     gptp \
-    mrpd
+    mrpd \
+    audio.eavb.default
 
 # Add the overlay path
 #PRODUCT_PACKAGE_OVERLAYS := $(QCPATH)/qrdplus/Extension/res \
