@@ -202,3 +202,7 @@ BOARD_HAL_STATIC_LIBRARIES := libhealthd.msm
 #All vendor APK will be compiled against system_current API set.
 #BOARD_SYSTEMSDK_VERSIONS:=28
 
+#Disable Telephony
+ifeq ($(TARGET_BOARD_AUTO),true)
+TARGET_NO_TELEPHONY := true
+endif
