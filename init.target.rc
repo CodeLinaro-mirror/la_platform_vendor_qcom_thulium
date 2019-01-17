@@ -145,22 +145,26 @@ service fingerprintd /system/vendor/bin/fingerprintd
     class late_start
     user system
     group system
+    disabled
 
 service qfp-daemon /system/vendor/bin/qfp-daemon
     class late_start
     user system
     group system drmrpc diag input
+    disabled
 
 service fps_hal /system/vendor/bin/fingerprint.qcom
     class late_start
     user system
     group system input
+    disabled
 
 service qvrd /system/vendor/bin/qvrservice
     class late_start
     user system
     group system camera graphics
     socket qvrservice stream 0666 system system
+    disabled
 
 #Start up peripheral manager
 service per_mgr /vendor/bin/pm-service
@@ -231,11 +235,13 @@ service seempd /system/vendor/bin/seempd
    user system
    group system
    socket seempdw dgram 0666 system system
+   disabled
 
 service secotad /system/vendor/bin/secotad
    class late_start
    user system
    group system
+   disabled
 
 #service mpdecision /system/vendor/bin/mpdecision --avg_comp
 #   user root
@@ -280,6 +286,7 @@ service audiod /system/vendor/bin/audiod
    class late_start
    user system
    group system
+   disabled
 
 
 service usf_tester /system/vendor/bin/usf_tester
@@ -323,6 +330,7 @@ service usf_proximity /system/vendor/bin/usf_proximity
     class late_start
     user system
     group system inet audio
+    disabled
 
 service usf_pairing /system/vendor/bin/usf_pairing
     user system
@@ -350,6 +358,7 @@ service imsqmidaemon /system/vendor/bin/imsqmidaemon
     user system
     socket ims_qmid stream 0660 system radio
     group radio log diag
+    disabled
 
 service imsdatadaemon /system/vendor/bin/imsdatadaemon
     class main
@@ -399,6 +408,7 @@ service dts_configurator /system/vendor/bin/dts_configurator
     user system
     group system media audio
     oneshot
+    disabled
 
 service dtseagleservice /system/vendor/bin/dts_eagle_service
     class late_start
@@ -431,6 +441,7 @@ service tlocd /system/bin/tloc_daemon
     class late_start
     user system
     group drmrpc gps net_raw
+    disabled
 
 service energy-awareness /system/vendor/bin/energy-awareness
     class main
@@ -442,11 +453,13 @@ service hvdcp_opti /system/vendor/bin/hvdcp_opti
     class main
     user root
     group root
+    disabled
 
 service mdtpd /system/vendor/bin/mdtpd
    class late_start
    user root
    group system radio drmrpc
+   disabled
 
 on charger
     write /sys/devices/system/cpu/cpu2/online 0
