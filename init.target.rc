@@ -99,7 +99,9 @@ on property:sys.boot_completed=1
 
 on property:init.svc.surfaceflinger=running
     write /sys/kernel/debug/bootkpi/kpi_values "M - USER SurfaceFlinger Start"
-
+    #Load WLAN driver
+    insmod /vendor/lib/modules/qca_cld3/qca_cld3_wlan.ko
+    setprop wlan.driver.status "ok"
 
 # Disable bootanimation per target
 on property:init.svc.videoearly=running
@@ -128,10 +130,6 @@ service videoearly /system/vendor/bin/videoearly 0 /vendor/bin/bootvideo.mp4 0 0
 on property:sys.boot_completed=1
 #start AIS server as daemon 
 	start ais_server
-
-#Load WLAN driver
-   insmod /vendor/lib/modules/qca_cld3/qca_cld3_wlan.ko
-   setprop wlan.driver.status "ok"
 
 #declaring AIS service to be started after boot complete 
 service ais_server /system/vendor/bin/ais_server
