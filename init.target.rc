@@ -108,13 +108,6 @@ on property:init.svc.videoearly=running
     setprop debug.sf.nobootanimation 1
 
 on boot
-service videoearly /system/vendor/bin/videoearly 0 /vendor/bin/bootvideo.mp4 0 0 1 3 1 1 0 0 0 0 0
-    class core
-    user root
-    disabled
-    group system media
-    oneshot
-
     start rmt_storage
     start rfs_access
 # access permission for secure touch
@@ -130,6 +123,14 @@ service videoearly /system/vendor/bin/videoearly 0 /vendor/bin/bootvideo.mp4 0 0
 on property:sys.boot_completed=1
 #start AIS server as daemon 
 	start ais_server
+
+#Earlyvideo service
+service videoearly /system/vendor/bin/videoearly 0 /vendor/bin/bootvideo.mp4 0 0 1 3 1 1 0 0 0 0 0
+    class core
+    user root
+    disabled
+    group system media
+    oneshot
 
 #declaring AIS service to be started after boot complete 
 service ais_server /system/vendor/bin/ais_server
