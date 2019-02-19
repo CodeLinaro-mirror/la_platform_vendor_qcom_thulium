@@ -92,6 +92,9 @@ BOARD_USERDATAIMAGE_PARTITION_SIZE := 10737418240
 BOARD_PERSISTIMAGE_PARTITION_SIZE := 33554432
 BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
+ifeq ($(TARGET_KERNEL_VERSION), 4.4)
+BOARD_DTBOIMG_PARTITION_SIZE := 0x0800000
+endif
 
 ifeq ($(ENABLE_VENDOR_IMAGE), true)
 BOARD_VENDORIMAGE_PARTITION_SIZE := 1073741824
@@ -154,7 +157,10 @@ TARGET_HW_DISK_ENCRYPTION := true
 TARGET_CRYPTFS_HW_PATH := device/qcom/common/cryptfs_hw
 
 BOARD_QTI_CAMERA_32BIT_ONLY := true
+
+ifeq ($(BOARD_AVB_ENABLE), false)
 TARGET_BOOTIMG_SIGNED := true
+endif
 
 DEX_PREOPT_DEFAULT := nostripping
 
@@ -189,7 +195,7 @@ TARGET_KERNEL_APPEND_DTB := true
 endif
 # Added to indicate that protobuf-c is supported in this build
 PROTOBUF_SUPPORTED := false
-TARGET_KERNEL_DTB_LIST := msm8996pro-auto-adp.dtb msm8996-v3-pm8004-mmxf-adp.dtb msm8996-v3-pm8004-agave-adp-lite.dtb msm8996pro-auto-adp-lite.dtb msm8996pro-auto-cdp.dtb msm8996pro-auto-adp-lite.dtb apq8096pro-v1.1-auto-adp.dtb apq8096pro-v1.1-auto-adp.dtb apq8096pro-v1.1-auto-adp-lite.dtb apq8096pro-v1.1-auto-cdp.dtbmsm8996-v2-pmi8994-cdp.dtb msm8996-v2-pmi8994-mtp.dtb msm8996-v2-pmi8994-pmk8001-cdp.dtb msm8996-v2-pmi8994-pmk8001-mtp.dtb msm8996-v2-dtp.dtb msm8996-v3-auto-cdp.dtb msm8996-v3-auto-adp.dtb msm8996-v3-pmi8994-cdp.dtb msm8996-v3-pmi8994-mtp.dtb msm8996-v3-pmi8996-cdp.dtb msm8996-v3-pmi8996-mtp.dtb msm8996-v3-pmi8996-pmk8001-cdp.dtb msm8996-v3-pmi8996-pmk8001-mtp.dtb msm8996-v3-dtp.dtb msm8996-v3-pm8004-agave-adp.dtb apq8096-v3-auto-cdp.dtb msm8996pro-v1.1-auto-cdp.dtb apq8096pro-auto-cdp.dtb
+TARGET_KERNEL_DTB_LIST := msm8996pro-auto-adp.dtb msm8996-v3-pm8004-mmxf-adp.dtb msm8996-v3-pm8004-agave-adp-lite.dtb msm8996pro-auto-adp-lite.dtb msm8996pro-auto-cdp.dtb msm8996pro-auto-adp-lite.dtb apq8096pro-v1.1-auto-adp.dtb apq8096pro-v1.1-auto-adp.dtb apq8096pro-v1.1-auto-adp-lite.dtb apq8096pro-v1.1-auto-cdp.dtbmsm8996-v2-pmi8994-cdp.dtb msm8996-v2-pmi8994-mtp.dtb msm8996-v2-pmi8994-pmk8001-cdp.dtb msm8996-v2-pmi8994-pmk8001-mtp.dtb msm8996-v2-dtp.dtb msm8996-v3-auto-cdp.dtb msm8996-v3-auto-adp.dtb msm8996-v3-pmi8994-cdp.dtb msm8996-v3-pmi8994-mtp.dtb msm8996-v3-pmi8996-cdp.dtb msm8996-v3-pmi8996-mtp.dtb msm8996-v3-pmi8996-pmk8001-cdp.dtb msm8996-v3-pmi8996-pmk8001-mtp.dtb msm8996-v3-dtp.dtb msm8996-v3-pm8004-agave-adp.dtb apq8096-v3-auto-cdp.dtb msm8996pro-v1.1-auto-cdp.dtb apq8096pro-auto-cdp.dtb apq8096pro-v1.1-auto.dtb msm8996pro-auto.dtb apq8096pro-auto.dtb msm8996pro-v1.1-auto.dtb
 #Add NON-HLOS files for ota upgrade
 ADD_RADIO_FILES := true
 TARGET_RECOVERY_UI_LIB := librecovery_ui_msm
@@ -207,3 +213,10 @@ BOARD_HAL_STATIC_LIBRARIES := libhealthd.msm
 ifeq ($(TARGET_BOARD_AUTO),true)
 TARGET_NO_TELEPHONY := true
 endif
+
+ifeq ($(TARGET_KERNEL_VERSION), 4.4)
+BOARD_KERNEL_SEPARATED_DTBO := true
+endif
+
+#Enable DRM plugins 64 bit compilation
+TARGET_ENABLE_MEDIADRM_64 := true
