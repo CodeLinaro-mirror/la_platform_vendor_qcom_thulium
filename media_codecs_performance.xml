@@ -56,7 +56,7 @@ limitations under the License.
             <Limit name="measured-frame-rate-1920x1080" range="42-57" />
         </MediaCodec>
         <MediaCodec name="OMX.google.h263.encoder" type="video/3gpp" update="true">
-            <Limit name="measured-frame-rate-176x144" range="200-200" />
+            <Limit name="measured-frame-rate-176x144" range="200-500" />
         </MediaCodec>
         <MediaCodec name="OMX.google.mpeg4.encoder" type="video/mp4v-es" update="true">
             <Limit name="measured-frame-rate-176x144" range="411-524" />
@@ -104,7 +104,7 @@ limitations under the License.
             <Limit name="measured-frame-rate-3840x2160" range="19-19" />
         </MediaCodec>
         <MediaCodec name="OMX.google.h264.decoder" type="video/avc" update="true">
-            <Limit name="measured-frame-rate-320x240" range="577-847" />
+            <Limit name="measured-frame-rate-320x240" range="540-847" />
             <Limit name="measured-frame-rate-720x480" range="248-248" />
             <Limit name="measured-frame-rate-1280x720" range="84-84" />
             <Limit name="measured-frame-rate-1920x1080" range="46-46" />
