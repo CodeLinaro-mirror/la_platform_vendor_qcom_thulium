@@ -397,3 +397,17 @@ TARGET_MOUNT_POINTS_SYMLINKS := false
 # Enable STA+SAP+P2P
 WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 QC_WIFI_HIDL_FEATURE_STA_SAP_P2P := true
+
+#Telephony apps
+PRODUCT_PACKAGES += \
+    Telecom \
+    TelephonyProvider \
+    TeleService
+
+# Additional settings used in all AOSP builds
+PRODUCT_PROPERTY_OVERRIDES := \
+    ro.config.ringtone=Ring_Synth_04.ogg \
+    ro.config.notification_sound=pixiedust.ogg
+
+# Get some sounds
+$(call inherit-product-if-exists, frameworks/base/data/sounds/AllAudio.mk)
