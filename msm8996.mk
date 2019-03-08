@@ -402,7 +402,10 @@ QC_WIFI_HIDL_FEATURE_STA_SAP_P2P := true
 PRODUCT_PACKAGES += \
     Telecom \
     TelephonyProvider \
-    TeleService
+    TeleService \
+    Bluetooth \
+    BluetoothMidiService \
+    Contacts
 
 # Additional settings used in all AOSP builds
 PRODUCT_PROPERTY_OVERRIDES := \
@@ -411,3 +414,9 @@ PRODUCT_PROPERTY_OVERRIDES := \
 
 # Get some sounds
 $(call inherit-product-if-exists, frameworks/base/data/sounds/AllAudio.mk)
+
+# Bluetooth:
+#   audio.a2dp.default is a system module. Generic system image includes
+#   audio.a2dp.default to support A2DP if board has the capability.
+PRODUCT_PACKAGES += \
+     audio.a2dp.default
