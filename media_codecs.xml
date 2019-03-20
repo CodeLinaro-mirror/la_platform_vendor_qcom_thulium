@@ -147,6 +147,7 @@ Only the three quirks included above are recognized at this point:
             <Limit name="bitrate" range="1-100000000" />
             <Limit name="frame-rate" range="1-240" />
             <Limit name="concurrent-instances" max="6" />
+            <Feature name="secure-encode" required="true" />
             <Feature name="intra-refresh" />
             <Feature name="can-swap-width-height" />
         </MediaCodec>
