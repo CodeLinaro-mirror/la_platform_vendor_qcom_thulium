@@ -310,6 +310,11 @@ PRODUCT_PACKAGES += candump \
 
 PRODUCT_VENDOR_MOVE_ENABLED := true
 
+#Enable vndk-sp Libraries
+PRODUCT_PACKAGES += vndk_package
+
+PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE:=true
+
 #for android_filesystem_config.h
 PRODUCT_PACKAGES += \
     fs_config_files

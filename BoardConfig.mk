@@ -211,9 +211,10 @@ HAVE_SYNAPTICS_DSX_FW_UPGRADE := true
 
 BOARD_HAL_STATIC_LIBRARIES := libhealthd.msm
 
+BOARD_VNDK_VERSION := current
 #Flag to enable System SDK Requirements.
 #All vendor APK will be compiled against system_current API set.
-#BOARD_SYSTEMSDK_VERSIONS:=28
+BOARD_SYSTEMSDK_VERSIONS:=28
 
 #Disable Telephony
 ifeq ($(TARGET_BOARD_AUTO),true)
