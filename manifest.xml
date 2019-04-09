@@ -679,4 +679,14 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <instance>EvsEnumeratorHw</instance>
         </interface>
     </hal>
+    <hal format="hidl">
+        <name>android.hardware.automotive.qcarcam</name>
+        <transport>hwbinder</transport>
+        <impl level="generic"></impl>
+        <version>1.0</version>
+        <interface>
+            <name>IQcarCamera</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
 </manifest>

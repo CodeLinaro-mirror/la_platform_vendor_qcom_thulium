@@ -275,6 +275,7 @@ PRODUCT_PACKAGES += android.hardware.health@2.0-impl \
 PRODUCT_PACKAGES += vendor.qti.hardware.automotive.vehicle@1.0-service
 PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0-manager-lib
 PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0
+PRODUCT_PACKAGES += android.hardware.automotive.qcarcam@1.0-manager-lib-shared
 
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 
