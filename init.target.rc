@@ -116,10 +116,6 @@ on property:sys.boot_completed=1
 #start AIS server as daemon
 start ais_server
 
-# Disable bootanimation per target
-on property:init.svc.videoearly=running
-    setprop debug.sf.nobootanimation 1
-
 on boot
     start rmt_storage
     start rfs_access
@@ -135,7 +131,7 @@ on boot
     insmod /system/lib/modules/DWC_ETH_QOS.ko
 
 #Earlyvideo service
-service videoearly /system/vendor/bin/videoearly 0 /vendor/bin/bootvideo.mp4 0 0 1 3 1 1 0 0 0 0 0
+service videoearly /vendor/bin/videoearly
     class core
     user system
     disabled
