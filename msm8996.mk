@@ -66,7 +66,7 @@ endif  #TARGET_ENABLE_QC_AV_ENHANCEMENTS
 
 PRODUCT_COPY_FILES += device/qcom/msm8996/whitelistedapps.xml:system/etc/whitelistedapps.xml \
                       device/qcom/msm8996/gamedwhitelist.xml:system/etc/gamedwhitelist.xml
-
+USE_CAMERA_V4L2_AUTO_HAL := true
 # Power
 PRODUCT_PACKAGES += \
     android.hardware.power@1.0-service \
@@ -247,6 +247,7 @@ PRODUCT_COPY_FILES += \
 #PRODUCT_PACKAGES += \
 #    TvProvider \
 #    tv_input.default
+PRODUCT_PACKAGES += camera.v4l2
 
 # MSM IRQ Balancer configuration file
 PRODUCT_COPY_FILES += \
@@ -257,6 +258,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
     android.car.drawer.unlimited=true \
     com.android.car.radio.demo=true \
     com.android.car.radio.demo.dual=true
+
+PRODUCT_PROPERTY_OVERRIDES += ro.hardware.camera=v4l2
 # List of AAPT configurations
 PRODUCT_AAPT_CONFIG += xlarge large
 
