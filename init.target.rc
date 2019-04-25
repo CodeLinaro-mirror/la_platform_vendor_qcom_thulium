@@ -90,6 +90,9 @@ on post-fs-data
    chown cameraserver cameraserver /dev/cpuset/camera-daemon/tasks
    chmod 0660 /dev/cpuset/camera-daemon/tasks
 
+#start AIS server as daemon
+        start ais_server
+
 on property:init.svc.bootanim=running
     write /sys/kernel/debug/bootkpi/kpi_values "K - USER Boot Animation Start"
     write /sys/class/leds/wled/brightness 4095
@@ -115,10 +118,6 @@ on property:init.svc.surfaceflinger=running
     insmod /vendor/lib/modules/qca_cld3/qca_cld3_wlan.ko
     setprop wlan.driver.status "ok"
 
-on property:sys.boot_completed=1
-#start AIS server as daemon
-start ais_server
-
 on boot
     start rmt_storage
     start rfs_access
@@ -132,6 +131,7 @@ on boot
 
 # start Neutrino ethernet driver
     insmod /system/lib/modules/DWC_ETH_QOS.ko
+on property:sys.boot_completed=1
 
 #Earlyvideo service
 service videoearly /vendor/bin/videoearly
@@ -141,7 +141,7 @@ service videoearly /vendor/bin/videoearly
     group system media
     oneshot
 
-#declaring AIS service to be started after boot complete 
+#declaring AIS service to be started after boot complete
 service ais_server /system/vendor/bin/ais_server
 	class late_start
 	user system
