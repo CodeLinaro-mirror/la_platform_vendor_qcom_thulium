@@ -1,4 +1,4 @@
-# Copyright (c) 2013-2017, The Linux Foundation. All rights reserved.
+# Copyright (c) 2013-2019, The Linux Foundation. All rights reserved.
 #
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are
@@ -39,7 +39,7 @@ on early-init
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
-    mount_all /vendor/etc/fstab.qcom
+    mount_all /vendor/etc/fstab.qcom --early
     swapon_all /vendor/etc/fstab.qcom
 
     chown root system /mnt/vendor/persist
@@ -47,6 +47,7 @@ on fs
     mkdir /mnt/vendor/persist/data 0700 system system
     mkdir /mnt/vendor/persist/bms 0700 root system
     restorecon_recursive /mnt/vendor/persist
+	insmod /system/lib/modules/v4l2loopback.ko video_nr=51
 
 on init
     write /sys/module/qpnp_rtc/parameters/poweron_alarm 1
@@ -54,8 +55,11 @@ on init
 
 on post-fs
     start qseecomd
+    exec - system system -- /vendor/bin/init.ipa_fws.sh
+
+on late-fs
     exec - system system -- /vendor/bin/init.qti.qseecomd.sh
-    write /dev/ipa 1
+    mount_all /vendor/etc/fstab.qcom --late
 
 on post-fs-data
     mkdir /data/tombstones 0771 system system
@@ -73,6 +77,10 @@ on post-fs-data
     mkdir /data/misc/qvr 0770 system system
     mkdir /data/misc/audio_pp 0771 media audio
 
+#Create folder for mm-qcamera-daemon
+    mkdir /data/vendor/camera 0770 camera camera
+    start ais_v4l2_proxy
+
    # Add a cpuset for the camera daemon
    # We want all cores for camera
    mkdir /dev/cpuset/camera-daemon
@@ -81,10 +89,9 @@ on post-fs-data
    chown cameraserver cameraserver /dev/cpuset/camera-daemon
    chown cameraserver cameraserver /dev/cpuset/camera-daemon/tasks
    chmod 0660 /dev/cpuset/camera-daemon/tasks
-#Create folder for mm-qcamera-daemon
-    mkdir /data/vendor/camera 0770 camera camera
+
 #start AIS server as daemon
-	start ais_server
+        start ais_server
 
 on property:init.svc.bootanim=running
     write /sys/kernel/debug/bootkpi/kpi_values "K - USER Boot Animation Start"
@@ -96,6 +103,12 @@ on property:init.svc.zygote=running
 on property:init.svc.media=running
     write /sys/kernel/debug/bootkpi/kpi_values "M - USER MediaServer Start"
 
+#declaring AIS service to be started after boot complete
+    service ais_v4l2_proxy /system/vendor/bin/ais_v4l2_proxy
+    user system
+    group camera input graphics system
+    disabled
+
 on property:sys.boot_completed=1
     write /sys/kernel/debug/bootkpi/kpi_values "K - USER Android Boot Complete"
 
@@ -104,10 +117,6 @@ on property:init.svc.surfaceflinger=running
     #Load WLAN driver
     insmod /vendor/lib/modules/qca_cld3/qca_cld3_wlan.ko
     setprop wlan.driver.status "ok"
-
-# Disable bootanimation per target
-on property:init.svc.videoearly=running
-    setprop debug.sf.nobootanimation 1
 
 on boot
     start rmt_storage
@@ -125,14 +134,14 @@ on boot
 on property:sys.boot_completed=1
 
 #Earlyvideo service
-service videoearly /system/vendor/bin/videoearly 0 /vendor/bin/bootvideo.mp4 0 0 1 3 1 1 0 0 0 0 0
+service videoearly /vendor/bin/videoearly
     class core
     user system
     disabled
     group system media
     oneshot
 
-#declaring AIS service to be started after boot complete 
+#declaring AIS service to be started after boot complete
 service ais_server /system/vendor/bin/ais_server
 	class late_start
 	user system
@@ -140,11 +149,11 @@ service ais_server /system/vendor/bin/ais_server
 	disabled
 
 #fingerprint service
-service fingerprintd /system/vendor/bin/fingerprintd
-    class late_start
-    user system
-    group system
-    disabled
+#service fingerprintd /system/vendor/bin/fingerprintd
+#    class late_start
+#    user system
+#    group system
+#    disabled
 
 service qfp-daemon /system/vendor/bin/qfp-daemon
     class late_start
@@ -152,18 +161,18 @@ service qfp-daemon /system/vendor/bin/qfp-daemon
     group system drmrpc diag input
     disabled
 
-service fps_hal /system/vendor/bin/fingerprint.qcom
-    class late_start
-    user system
-    group system input
-    disabled
+#service fps_hal /system/vendor/bin/fingerprint.qcom
+#    class late_start
+#    user system
+#    group system input
+#    disabled
 
-service qvrd /system/vendor/bin/qvrservice
-    class late_start
-    user system
-    group system camera graphics
-    socket qvrservice stream 0666 system system
-    disabled
+#service qvrd /system/vendor/bin/qvrservice
+#    class late_start
+#    user system
+#    group system camera graphics
+#    socket qvrservice stream 0666 system system
+#    disabled
 
 #Start up peripheral manager
 service per_mgr /vendor/bin/pm-service
@@ -172,11 +181,11 @@ service per_mgr /vendor/bin/pm-service
     group system net_raw
     ioprio rt 4
 
-service per_proxy /vendor/bin/pm-proxy
-    class core
-    user system
-    group system
-    disabled
+#service per_proxy /vendor/bin/pm-proxy
+#    class core
+#    user system
+#    group system
+#    disabled
 
 on property:init.svc.per_mgr=running
     start per_proxy
@@ -187,14 +196,14 @@ on property:sys.boot_completed=1
 on property:sys.shutdown.requested=*
     stop per_proxy
 
-service mdm_launcher /system/bin/sh init.mdm.sh
-     class core
-     oneshot
+#service mdm_launcher /system/bin/sh init.mdm.sh
+#     class core
+#     oneshot
 
-service mdm_helper /system/bin/mdm_helper
-     class core
-     group root system
-     disabled
+#service mdm_helper /system/bin/mdm_helper
+#     class core
+#     group root system
+#     disabled
 ## Allow usb charging to be disabled peristently
 #on property:persist.usb.chgdisabled=1
 #    write /sys/class/power_supply/battery/charging_enabled 0
@@ -222,12 +231,12 @@ service qseecomd /vendor/bin/qseecomd
    user root
    group root
 
-service gamed /system/vendor/bin/gamed
-   class main
-   user system
-   group system
-   disabled
-   socket gamed seqpacket 0640 system system
+#service gamed /system/vendor/bin/gamed
+#   class main
+#   user system
+#   group system
+#   disabled
+#   socket gamed seqpacket 0640 system system
 
 service seempd /system/vendor/bin/seempd
    class late_start
@@ -288,83 +297,83 @@ service audiod /system/vendor/bin/audiod
    disabled
 
 
-service usf_tester /system/vendor/bin/usf_tester
-    user system
-    group system inet
-    disabled
-    oneshot
+#service usf_tester /system/vendor/bin/usf_tester
+#    user system
+#    group system inet
+#    disabled
+#    oneshot
 
-service usf_epos /system/vendor/bin/usf_epos
-    class main
-    user system
-    group system inet
-    disabled
-    oneshot
+#service usf_epos /system/vendor/bin/usf_epos
+#    class main
+#    user system
+#    group system inet
+#    disabled
+#    oneshot
 
-service usf_gesture /system/vendor/bin/usf_gesture
-    user system
-    group system inet
-    disabled
-    oneshot
+#service usf_gesture /system/vendor/bin/usf_gesture
+#    user system
+#    group system inet
+#    disabled
+#    oneshot
 
-service usf_sync_gesture /system/vendor/bin/usf_sync_gesture
-    user system
-    group system inet audio
-    disabled
-    oneshot
+#service usf_sync_gesture /system/vendor/bin/usf_sync_gesture
+#    user system
+#    group system inet audio
+#    disabled
+#    oneshot
 
-service usf_p2p /system/vendor/bin/usf_p2p
-    user system
-    group system inet
-    disabled
-    oneshot
+#service usf_p2p /system/vendor/bin/usf_p2p
+#    user system
+#    group system inet
+#    disabled
+#    oneshot
 
-service usf_hovering /system/vendor/bin/usf_hovering
-    user system
-    group system inet
-    disabled
-    oneshot
+#service usf_hovering /system/vendor/bin/usf_hovering
+#    user system
+#    group system inet
+#    disabled
+#    oneshot
 
-service usf_proximity /system/vendor/bin/usf_proximity
-    class late_start
-    user system
-    group system inet audio
-    disabled
+#service usf_proximity /system/vendor/bin/usf_proximity
+#    class late_start
+#    user system
+#    group system inet audio
+#    disabled
 
-service usf_pairing /system/vendor/bin/usf_pairing
-    user system
-    group system inet
-    disabled
-    oneshot
+#service usf_pairing /system/vendor/bin/usf_pairing
+#    user system
+#    group system inet
+#    disabled
+#    oneshot
 
-service usf_sw_calib /system/vendor/bin/usf_sw_calib
-    user system
-    group system inet
-    disabled
-    oneshot
+#service usf_sw_calib /system/vendor/bin/usf_sw_calib
+#    user system
+#    group system inet
+#    disabled
+#    oneshot
 
-service usf-post-boot /system/vendor/bin/sh /system/etc/usf_post_boot.sh
-    class late_start
-    user root
-    disabled
-    oneshot
+#service usf-post-boot /system/vendor/bin/sh /system/etc/usf_post_boot.sh
+#    class late_start
+#    user root
+#    disabled
+#    oneshot
 
 on property:init.svc.bootanim=stopped
     start usf-post-boot
 
-service imsqmidaemon /system/vendor/bin/imsqmidaemon
-    class main
-    user system
-    socket ims_qmid stream 0660 system radio
-    group radio log diag
-    disabled
+#service imsqmidaemon /system/vendor/bin/imsqmidaemon
+#    class main
+#    user system
+#    socket ims_qmid stream 0660 system radio
+#    group radio log diag
+#    disabled
 
-service imsdatadaemon /system/vendor/bin/imsdatadaemon
-    class main
-    user system
-    socket ims_datad stream 0660 system radio
-    group system wifi radio inet log diag
-    disabled
+#service imsdatadaemon /system/vendor/bin/imsdatadaemon
+#    class main
+#    user system
+#    socket ims_datad stream 0660 system radio
+#    group system wifi radio inet log diag
+#    disabled
 
 service pd_mapper /system/vendor/bin/pd-mapper
      class core
@@ -383,37 +392,37 @@ on property:persist.sys.pd_enable=0
 #   class late_start
 #   oneshot
 #
-on property:vendor.ims.QMI_DAEMON_STATUS=1
-    start imsdatadaemon
+#on property:vendor.ims.QMI_DAEMON_STATUS=1
+#    start imsdatadaemon
 
-service ims_rtp_daemon /system/vendor/bin/ims_rtp_daemon
-   class main
-   user system
-   group radio diag inet log
-   disabled
+#service ims_rtp_daemon /system/vendor/bin/ims_rtp_daemon
+#   class main
+#   user system
+#   group radio diag inet log
+#   disabled
 
-service imsrcsservice /system/vendor/bin/imsrcsd
-   class main
-   user system
-   group radio diag inet log
-   disabled
+#service imsrcsservice /system/vendor/bin/imsrcsd
+#   class main
+#   user system
+#   group radio diag inet log
+#   disabled
 
 on property:vendor.ims.DATA_DAEMON_STATUS=1
    start ims_rtp_daemon
    start imsrcsservice
 
-service dts_configurator /system/vendor/bin/dts_configurator
-    class late_start
-    user system
-    group system media audio
-    oneshot
-    disabled
+#service dts_configurator /system/vendor/bin/dts_configurator
+#    class late_start
+#    user system
+#    group system media audio
+#    oneshot
+#    disabled
 
-service dtseagleservice /system/vendor/bin/dts_eagle_service
-    class late_start
-    user system
-    group audio media
-    disabled
+#service dtseagleservice /system/vendor/bin/dts_eagle_service
+#    class late_start
+#    user system
+#    group audio media
+#    disabled
 
 on property:init.svc.dts_configurator=stopped
     start dtseagleservice
@@ -436,29 +445,29 @@ on property:init.svc.dts_configurator=stopped
 #on property:init.svc.zygote=restarting
 #    stop ppd
 
-service tlocd /system/bin/tloc_daemon
-    class late_start
-    user system
-    group drmrpc gps net_raw
-    disabled
+#service tlocd /system/bin/tloc_daemon
+#    class late_start
+#    user system
+#    group drmrpc gps net_raw
+#    disabled
 
-service energy-awareness /system/vendor/bin/energy-awareness
-    class main
-    user root
-    group system
-    oneshot
+#service energy-awareness /system/vendor/bin/energy-awareness
+#    class main
+#    user root
+#    group system
+#    oneshot
 
-service hvdcp_opti /system/vendor/bin/hvdcp_opti
-    class main
-    user root
-    group root
-    disabled
+#service hvdcp_opti /system/vendor/bin/hvdcp_opti
+#    class main
+#    user root
+#    group root
+#    disabled
 
-service mdtpd /system/vendor/bin/mdtpd
-   class late_start
-   user root
-   group system radio drmrpc
-   disabled
+#service mdtpd /system/vendor/bin/mdtpd
+#   class late_start
+#   user root
+#   group system radio drmrpc
+#   disabled
 
 on charger
     write /sys/devices/system/cpu/cpu2/online 0
@@ -466,21 +475,20 @@ on charger
     write /sys/module/lpm_levels/parameters/sleep_disabled 0
     wait /dev/block/bootdevice/by-name/system
     mount ext4 /dev/block/bootdevice/by-name/system /system ro barrier=1
-    start hvdcp_opti
 
-service dhcpcd_eth0 /system/vendor/bin/dhcpcd -ABKLG
-	class late_start
-	disabled
-	oneshot
+#service dhcpcd_eth0 /system/vendor/bin/dhcpcd -ABKLG
+#	class late_start
+#	disabled
+#	oneshot
 
-service iprenew_eth0 /system/vendor/bin/dhcpcd -n
-	class late_start
-	disabled
-	oneshot
+#service iprenew_eth0 /system/vendor/bin/dhcpcd -n
+#	class late_start
+#	disabled
+#	oneshot
 
-service ppd /vendor/bin/mm-pp-dpps
-    class late_start
-    user system
-    group system graphics
-    socket pps stream 0660 system system
-    disabled
+#service ppd /vendor/bin/mm-pp-dpps
+#    class late_start
+#    user system
+#    group system graphics
+#    socket pps stream 0660 system system
+#    disabled
