@@ -39,4 +39,9 @@
        <item>"wlan0"</item>
    </string-array>
    <bool translatable="false" name="config_voice_capable">false</bool>
+   <!-- Flag indicating that this device does not rotate and will always remain in its default
+         orientation. Activities that desire to run in a non-compatible orientation will be run
+         from an emulated display within the physical display. -->
+   <bool translatable="false" name="config_forceDefaultOrientation">true</bool>
+
 </resources>
