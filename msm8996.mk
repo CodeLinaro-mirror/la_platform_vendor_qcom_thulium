@@ -418,6 +418,8 @@ PRODUCT_PACKAGES += \
     Telecom \
     TelephonyProvider \
     TeleService \
+    UserDictionaryProvider \
+    StorageManager \
     Bluetooth \
     BluetoothMidiService \
     Contacts \
