@@ -47,7 +47,7 @@ on fs
     mkdir /mnt/vendor/persist/data 0700 system system
     mkdir /mnt/vendor/persist/bms 0700 root system
     restorecon_recursive /mnt/vendor/persist
-	insmod /system/lib/modules/v4l2loopback.ko video_nr=51
+    insmod /system/lib/modules/v4l2loopback.ko devices=2 video_nr=51,52
 
 on init
     write /sys/module/qpnp_rtc/parameters/poweron_alarm 1
