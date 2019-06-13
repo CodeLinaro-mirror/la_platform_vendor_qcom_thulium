@@ -2,7 +2,9 @@
 #
 # Product-specific compile-time definitions
 #
-
+#This change is made to check the upmerge
+#On Branch - LA.HB.1.1.5.r1
+#Hence this is for testing purpose
 TARGET_BOARD_PLATFORM := msm8996
 TARGET_BOOTLOADER_BOARD_NAME := msm8996
 TARGET_BOARD_TYPE := auto
@@ -209,4 +211,6 @@ TARGET_RECOVERY_UI_LIB := librecovery_ui_msm
 HAVE_SYNAPTICS_DSX_FW_UPGRADE := true
 
 BOARD_HAL_STATIC_LIBRARIES := libhealthd.msm
-
+#This change is made to check the upmerge
+#On Branch - LA.HB.1.1.5.r1
+#Hence this is for testing purpose
