@@ -3,6 +3,11 @@ TARGET_USES_AOSP := true
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
 
+#Disable Telephony
+ifeq ($(TARGET_BOARD_AUTO),true)
+TARGET_NO_TELEPHONY := true
+endif
+
 ifeq ($(TARGET_USES_AOSP),true)
 TARGET_DISABLE_DASH := true
 endif
