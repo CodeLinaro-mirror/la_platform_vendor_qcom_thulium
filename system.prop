@@ -184,8 +184,6 @@ ro.qti.sensors.mot_detect=false
 #Disable backpressure
 debug.sf.disable_backpressure=1
 
-#Display
-debug.sdm.support_writeback=0
 
 # Soc for Bluetooth
 vendor.qcom.bluetooth.soc=rome
