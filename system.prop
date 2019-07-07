@@ -17,7 +17,7 @@ persist.rild.nitz_short_ons_3=
 ril.subscription.types=NV,RUIM
 DEVICE_PROVISIONED=1
 # Start in global mode
-ro.telephony.default_network=10
+#ro.telephony.default_network=10
 
 debug.sf.enable_hwc_vds=1
 debug.sf.hw=1
@@ -78,7 +78,7 @@ ro.qualcomm.cabl=2
 #
 # System props for telephony
 # System prop to turn on CdmaLTEPhone always
-telephony.lteOnCdmaDevice=1
+#telephony.lteOnCdmaDevice=1
 
 #Simulate sdcard on /data/media
 #
@@ -187,5 +187,4 @@ debug.sf.disable_backpressure=1
 #Display
 debug.sdm.support_writeback=0
 
-# Soc for Bluetooth
-vendor.qcom.bluetooth.soc=rome
+ro.radio.noril=yes

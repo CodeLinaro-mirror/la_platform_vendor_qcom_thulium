@@ -66,7 +66,7 @@ endif  #TARGET_ENABLE_QC_AV_ENHANCEMENTS
 
 PRODUCT_COPY_FILES += device/qcom/msm8996/whitelistedapps.xml:system/etc/whitelistedapps.xml \
                       device/qcom/msm8996/gamedwhitelist.xml:system/etc/gamedwhitelist.xml
-USE_CAMERA_V4L2_AUTO_HAL := true
+#USE_CAMERA_V4L2_AUTO_HAL := true
 # Power
 PRODUCT_PACKAGES += \
     android.hardware.power@1.0-service \
@@ -79,7 +79,7 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 $(call inherit-product, device/qcom/common/common64.mk)
 $(call inherit-product, packages/services/Car/car_product/build/car.mk)
 #msm8996 platform WLAN Chipset
-WLAN_CHIPSET := qca_cld3
+#WLAN_CHIPSET := qca_cld3
 
 
 # system prop for opengles version
@@ -157,26 +157,6 @@ PRODUCT_PACKAGES += \
     antradio_app \
     libvolumelistener
 
-#Car apps
-PRODUCT_PACKAGES += \
-    car-apps-common \
-    car-radio-service \
-    car-stream-ui-lib \
-    car-stream-lib \
-    CarSettings \
-    CarLensPickerApp \
-    CarNotificationsApp \
-    CarTrustAgentService \
-    LocalMediaPlayer \
-    SystemUpdater \
-    OverviewApp \
-    CarHvacApp \
-    CarRadioApp \
-    CarMediaApp \
-    CarLatinIME \
-    Stream \
-    CarDialerApp
-
 # Gralloc
 PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-impl \
@@ -192,7 +172,6 @@ PRODUCT_PACKAGES += \
     android.hardware.broadcastradio@1.0-impl
 
 PRODUCT_PACKAGES += \
-    vendor.display.color@1.0-service \
     vendor.display.color@1.0-impl
 
 # Sensor HAL conf file
@@ -251,7 +230,7 @@ PRODUCT_COPY_FILES += \
 #PRODUCT_PACKAGES += \
 #    TvProvider \
 #    tv_input.default
-PRODUCT_PACKAGES += camera.v4l2
+#PRODUCT_PACKAGES += camera.v4l2
 
 # MSM IRQ Balancer configuration file
 PRODUCT_COPY_FILES += \
@@ -279,14 +258,13 @@ PRODUCT_PACKAGES += android.hardware.health@2.0-impl \
                    android.hardware.health@2.0-service \
                    libhealthd.msm
 
-PRODUCT_PACKAGES += vendor.qti.hardware.automotive.vehicle@1.0-service
 PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0-manager-lib
 PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0
 
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 
 #CAN utils
-PRODUCT_PACKAGES += candump \
+#PRODUCT_PACKAGES += candump \
                     cansend \
                     bcmserver \
                     can-calc-bit-timing \
@@ -415,26 +393,6 @@ QC_WIFI_HIDL_FEATURE_STA_SAP_P2P := true
 
 #Telephony apps
 PRODUCT_PACKAGES += \
-    Telecom \
-    TelephonyProvider \
-    TeleService \
     UserDictionaryProvider \
-    StorageManager \
-    Bluetooth \
-    BluetoothMidiService \
-    Contacts \
-    SettingsIntelligence
+    StorageManager 
 
-# Additional settings used in all AOSP builds
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.config.ringtone=Ring_Synth_04.ogg \
-    ro.config.notification_sound=pixiedust.ogg
-
-# Get some sounds
-$(call inherit-product-if-exists, frameworks/base/data/sounds/AllAudio.mk)
-
-# Bluetooth:
-#   audio.a2dp.default is a system module. Generic system image includes
-#   audio.a2dp.default to support A2DP if board has the capability.
-PRODUCT_PACKAGES += \
-     audio.a2dp.default
