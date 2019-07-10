@@ -1,7 +1,5 @@
 LOCAL_PATH := $(call my-dir)
-#This change is made to check the upmerge
-#On Branch - LA.HB.1.1.5.r1
-#Hence this is for testing purpose
+
 #----------------------------------------------------------------------
 # Compile (L)ittle (K)ernel bootloader and the nandwrite utility
 #----------------------------------------------------------------------
@@ -231,6 +229,3 @@ include device/qcom/common/generate_extra_images.mk
 #ifeq ($(BUILD_TINY_ANDROID), true)
 #include device/qcom/common/rootdir/Android.mk
 #endif
-#This change is made to check the upmerge
-#On Branch - LA.HB.1.1.5.r1
-#Hence this is for testing purpose
