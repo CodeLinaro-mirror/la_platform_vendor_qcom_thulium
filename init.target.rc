@@ -34,13 +34,13 @@ on early-init
     mkdir /dsp 0771 media media
     write /sys/kernel/debug/bootkpi/kpi_values "M - INITRC Userspace Start"
     write /sys/kernel/debug/bootkpi/kpi_values "M - USER videoearly Start"
-    start videoearly
 
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
     mount_all /vendor/etc/fstab.qcom
     swapon_all /vendor/etc/fstab.qcom
+    start videoearly
 
     chown root system /mnt/vendor/persist
     chmod 0771 /mnt/vendor/persist
