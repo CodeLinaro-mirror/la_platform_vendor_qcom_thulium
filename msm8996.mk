@@ -90,6 +90,9 @@ WLAN_CHIPSET := qca_cld3
 PRODUCT_PROPERTY_OVERRIDES  += \
     ro.opengles.version=196610
 
+PRODUCT_PROPERTY_OVERRIDES  += \
+    vendor.display.support_writeback=0
+
 PRODUCT_NAME := msm8996
 PRODUCT_DEVICE := msm8996
 PRODUCT_BRAND := Android
