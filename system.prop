@@ -187,3 +187,5 @@ debug.sf.disable_backpressure=1
 
 # Soc for Bluetooth
 vendor.qcom.bluetooth.soc=rome
+
+ro.radio.noril=yes
