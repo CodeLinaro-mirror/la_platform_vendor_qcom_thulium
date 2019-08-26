@@ -127,13 +127,17 @@ on boot
     write /sys/devices/soc/75ba000.i2c/i2c-12/12-0020/input/input0/update_fw 1
 
 # start Neutrino ethernet driver
-    insmod /system/lib/modules/DWC_ETH_QOS.ko
+    insmod /vendor/lib/modules/DWC_ETH_QOS.ko
 
 #USB controller configuration
     setprop sys.usb.controller "6a00000.dwc3"
     setprop sys.usb.rndis.func.name "rndis_bam"
     setprop sys.usb.rmnet.func.name "rmnet_bam"
     setprop sys.usb.configfs 1
+
+# eavb folder create
+    mkdir /data/vendor/avb
+    chmod 0777 /data/vendor/avb
 
 on property:sys.boot_completed=1
 
