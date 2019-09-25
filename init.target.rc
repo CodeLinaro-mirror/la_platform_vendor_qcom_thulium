@@ -32,6 +32,10 @@ on early-init
     mkdir /bt_firmware 0771 system system
     symlink /data/tombstones /tombstones
     mkdir /dsp 0771 media media
+    write /sys/class/gpio/export 23
+    chmod 755 /sys/class/gpio/gpio23/value
+    chown system system /sys/class/gpio/gpio23
+    chown system system /sys/class/gpio/gpio23/value
     write /sys/kernel/debug/bootkpi/kpi_values "M - INITRC Userspace Start"
     write /sys/kernel/debug/bootkpi/kpi_values "M - USER videoearly Start"
     start videoearly
@@ -51,6 +55,9 @@ on fs
 
 on init
     write /sys/module/qpnp_rtc/parameters/poweron_alarm 1
+    mkdir /dev/socket/camera 0770 camera camera
+#start AIS server as daemon
+    start ais_server
     start audioserver
 
 on post-fs
@@ -90,9 +97,6 @@ on post-fs-data
    chown cameraserver cameraserver /dev/cpuset/camera-daemon/tasks
    chmod 0660 /dev/cpuset/camera-daemon/tasks
 
-#start AIS server as daemon
-        start ais_server
-
 on property:init.svc.bootanim=running
     write /sys/kernel/debug/bootkpi/kpi_values "K - USER Boot Animation Start"
     write /sys/class/leds/wled/brightness 4095
@@ -111,6 +115,7 @@ on property:init.svc.media=running
 
 on property:sys.boot_completed=1
     write /sys/kernel/debug/bootkpi/kpi_values "K - USER Android Boot Complete"
+    setprop vendor.qcom.stop.earlyvideo 1
 
 on property:init.svc.surfaceflinger=running
     write /sys/kernel/debug/bootkpi/kpi_values "M - USER SurfaceFlinger Start"
@@ -145,7 +150,7 @@ service videoearly /vendor/bin/videoearly
     class core
     user system
     disabled
-    group system media
+    group system media camera input graphics
     oneshot
 
 #declaring AIS service to be started after boot complete
@@ -197,8 +202,8 @@ service per_mgr /vendor/bin/pm-service
 on property:init.svc.per_mgr=running
     start per_proxy
 
-on property:sys.boot_completed=1
-    stop videoearly
+#on property:sys.boot_completed=1
+#    stop videoearly
 
 on property:sys.shutdown.requested=*
     stop per_proxy
