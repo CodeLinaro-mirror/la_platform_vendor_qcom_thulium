@@ -154,23 +154,8 @@ PRODUCT_PACKAGES += \
 
 #Car apps
 PRODUCT_PACKAGES += \
-    car-apps-common \
-    car-radio-service \
-    car-stream-ui-lib \
-    car-stream-lib \
-    CarSettings \
-    CarLensPickerApp \
-    CarNotificationsApp \
-    CarTrustAgentService \
     LocalMediaPlayer \
-    SystemUpdater \
-    OverviewApp \
-    CarHvacApp \
-    CarRadioApp \
-    CarMediaApp \
-    CarLatinIME \
-    Stream \
-    CarDialerApp
+    SystemUpdater
 
 # Gralloc
 PRODUCT_PACKAGES += \
@@ -259,8 +244,6 @@ PRODUCT_PACKAGES += android.hardware.health@1.0-impl \
                    android.hardware.health@1.0-service \
                    libhealthd.msm
 
-PRODUCT_PACKAGES += vendor.qti.hardware.automotive.vehicle@1.0-service
-PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0-manager-lib-shared
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 
 #CAN utils
@@ -395,7 +378,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 #system prop for wipower support
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.bluetooth.wipower=true
+    ro.bluetooth.wipower=false
 
 #Thermal
 PRODUCT_PACKAGES += android.hardware.thermal@1.0-impl \
