@@ -103,7 +103,7 @@ on property:sys.boot_completed=1
 on property:init.svc.surfaceflinger=running
     write /sys/kernel/debug/bootkpi/kpi_values "M - USER SurfaceFlinger Start"
 
-on property:sys.boot_completed=1
+on boot
 # start Neutrino ethernet driver
     insmod /vendor/lib/modules/DWC_ETH_QOS.ko
 
@@ -122,6 +122,9 @@ on boot
     chown system drmrpc /sys/devices/soc/75ba000.i2c/i2c-12/12-004a/secure_touch
     write /proc/sys/kernel/sched_boost 1
     write /sys/devices/soc/75ba000.i2c/i2c-12/12-0020/input/input0/update_fw 1
+
+# eavb folder create
+    mkdir /data/vendor/avb 0771 root root
 
 #declaring AIS service to be started after boot complete
 service ais_server /system/vendor/bin/ais_server

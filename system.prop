@@ -193,3 +193,6 @@ ro.qti.sensors.mot_detect=false
 
 #Disable backpressure
 debug.sf.disable_backpressure=1
+
+#enable ethernet Audio-Video-Bridging
+automotive.ethavb.early_enable=1
