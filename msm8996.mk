@@ -79,7 +79,7 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 $(call inherit-product, device/qcom/common/common64.mk)
 $(call inherit-product, packages/services/Car/car_product/build/car.mk)
 #msm8996 platform WLAN Chipset
-#WLAN_CHIPSET := qca_cld3
+WLAN_CHIPSET := qca_cld3
 
 
 # system prop for opengles version
