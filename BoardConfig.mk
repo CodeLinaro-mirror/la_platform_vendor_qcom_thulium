@@ -39,10 +39,6 @@ USE_CAMERA_STUB := true
 
 -include $(QCPATH)/common/msm8996/BoardConfigVendor.mk
 
-# Some framework code requires this to enable BT
-BOARD_HAVE_BLUETOOTH := true
-BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/qcom/common
-
 USE_OPENGL_RENDERER := true
 BOARD_USE_LEGACY_UI := true
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
