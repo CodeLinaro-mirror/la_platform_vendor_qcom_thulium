@@ -132,11 +132,8 @@ ifneq ($(WLAN_CHIPSET),)
 PRODUCT_PACKAGES += $(WLAN_CHIPSET)_wlan.ko
 endif
 
-#ANT+ stack
+#audio related module
 PRODUCT_PACKAGES += \
-    AntHalService \
-    libantradio \
-    antradio_app \
     libvolumelistener
 
 # Display/Graphics
