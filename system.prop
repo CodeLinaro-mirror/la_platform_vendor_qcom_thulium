@@ -97,16 +97,11 @@ ro.vendor.use_data_netmgrd=true
 persist.data.netmgrd.qos.enable=true
 persist.vendor.data.mode=concurrent
 
-#system prop for Bluetooth SOC type
-vendor.bluetooth.soc=rome
+#system prop for Bluetooth
 ro.bluetooth.library_name=libbluetooth_qti.so
-persist.vendor.btstack.enable.splita2dp=false
 
 #system props for time-services
 persist.timed.enable=true
-
-# system property for maximum number of HFP client connections
-bt.max.hfpclient.connections=1
 
 # System property for cabl
 ro.qualcomm.cabl=2
